@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminar Proposal Skripsi — Muhammad Azmi Huzaimi | UI KH. Ruhiat Cipasung</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Clean Apple-grade UI) & Amiri (Authentic Arabic Naskh) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0A3D24',
+              emerald: '#0F6B3A',
+              green: '#168047',
+              lime: '#78BE20',
+              limeLight: '#A3D95B',
+              mint: '#ECF7F0',
+              surface: '#F7FAF8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --apple-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --brand-emerald: #0F6B3A;
+      --brand-dark: #0A3D24;
+      --brand-lime: #78BE20;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #EEF3F0;
+      color: #0F1F17;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Slide Stage Container */
+    #deck-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    /* Individual Slide Base & Apple Keynote Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.965) translateY(18px);
+      filter: blur(6px);
+      transition:
+        opacity 0.65s var(--apple-ease),
+        transform 0.75s var(--apple-ease),
+        filter 0.65s var(--apple-ease);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 5.5rem;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+      z-index: 10;
+    }
+
+    .slide.prev-exit {
+      opacity: 0;
+      transform: scale(1.03) translateY(-14px);
+      filter: blur(6px);
+      z-index: 5;
+    }
+
+    /* Staggered Apple Motion Kit Animations for Inner Elements */
+    .slide [data-anim] {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.72s var(--apple-ease),
+        transform 0.8s var(--apple-ease);
+    }
+
+    .slide [data-anim="slide-left"] {
+      transform: translateX(-28px);
+    }
+
+    .slide [data-anim="slide-right"] {
+      transform: translateX(28px);
+    }
+
+    .slide [data-anim="pop"] {
+      transform: scale(0.88);
+      transition:
+        opacity 0.6s var(--apple-ease),
+        transform 0.75s var(--apple-spring);
+    }
+
+    .slide.active [data-anim] {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .slide.active [data-delay="1"] { transition-delay: 0.08s; }
+    .slide.active [data-delay="2"] { transition-delay: 0.16s; }
+    .slide.active [data-delay="3"] { transition-delay: 0.24s; }
+    .slide.active [data-delay="4"] { transition-delay: 0.32s; }
+    .slide.active [data-delay="5"] { transition-delay: 0.40s; }
+    .slide.active [data-delay="6"] { transition-delay: 0.48s; }
+    .slide.active [data-delay="7"] { transition-delay: 0.56s; }
+
+    /* Geometric Diamond Ornaments inspired by reference deck */
+    .diamond-ornament {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: rotate(45deg) translateY(0px); }
+      50% { transform: rotate(45deg) translateY(-6px); }
+    }
+
+    .animate-diamond-float {
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    /* Reference-inspired Emerald Ribbon Banner */
+    .chevron-card {
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+    }
+
+    /* Interactive Arabic Word Styling */
+    .arabic-container {
+      direction: rtl;
+      font-family: 'Amiri', serif;
+      line-height: 2.35;
+    }
+
+    .arabic-word {
+      display: inline-block;
+      padding: 0.12rem 0.42rem;
+      margin: 0.12rem 0.08rem;
+      border-radius: 0.55rem;
+      cursor: pointer;
+      color: #0A3D24;
+      background: rgba(15, 107, 58, 0.05);
+      border-bottom: 2px dashed rgba(120, 190, 32, 0.55);
+      transition: all 0.28s var(--apple-spring);
+      user-select: none;
+    }
+
+    .arabic-word:hover,
+    .arabic-word:focus-visible {
+      background: #0F6B3A;
+      color: #FFFFFF;
+      border-bottom-color: #78BE20;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 20px -4px rgba(15, 107, 58, 0.35);
+      outline: none;
+    }
+
+    .arabic-word.word-active {
+      background: #78BE20;
+      color: #0A3D24;
+      font-weight: 700;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 8px 22px -4px rgba(120, 190, 32, 0.45);
+    }
+
+    /* Apple Frosted Glass Dock & Modals */
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(15, 107, 58, 0.14);
+      box-shadow: 0 12px 40px -10px rgba(10, 61, 36, 0.16);
+    }
+
+    .apple-modal-card {
+      transform: scale(0.92) translateY(20px);
+      opacity: 0;
+      transition: all 0.4s var(--apple-spring);
+    }
+
+    .modal-open .apple-modal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Animated Bar Fill */
+    .stat-bar-fill {
+      width: 0%;
+      transition: width 1.15s var(--apple-ease);
+    }
+    .slide.active .stat-bar-fill {
+      width: var(--target-w);
+    }
+
+    /* Custom subtle scrollbar inside slides */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(15, 107, 58, 0.22);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-lime/30 selection:text-brand-dark">
+
+  <!-- TOP PROGRESS BAR (Apple Keynote style) -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-brand-mint z-50">
+    <div id="top-progress" class="h-full bg-gradient-to-r from-brand-dark via-brand-emerald to-brand-lime transition-all duration-500 ease-out" style="width: 7.69%;"></div>
+  </div>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main id="deck-stage" aria-live="polite">
+
+    <!-- =====================================================================
+         SLIDE 1: COVER / JUDUL PROPOSAL SKRIPSI
+         ===================================================================== -->
+    <section class="slide active" data-slide="0" data-title="Sampul Proposal">
+      <!-- Top & Bottom Reference-Inspired Emerald/Lime Geometric Corner Frame -->
+      <div class="diamond-ornament top-0 left-0 w-full h-3 bg-gradient-to-r from-brand-dark via-brand-emerald to-transparent"></div>
+      <div class="diamond-ornament bottom-0 left-0 right-0 h-3 bg-gradient-to-r from-brand-emerald via-brand-lime to-brand-dark"></div>
+
+      <!-- Right Side Geometric Diamond Collage (Inspired by uploaded image Slide 1) -->
+      <div class="diamond-ornament hidden lg:block -right-24 top-1/2 -translate-y-1/2 w-[480px] h-[480px]">
+        <div class="absolute inset-0 rotate-45 rounded-3xl border-2 border-brand-lime/30 bg-brand-mint/40 animate-diamond-float"></div>
+        <div class="absolute inset-8 rotate-45 rounded-3xl bg-gradient-to-br from-brand-dark via-brand-emerald to-brand-green shadow-2xl flex items-center justify-center overflow-hidden">
+          <!-- Subtle Islamic Geometric Rosette Pattern inside Diamond -->
+          <svg viewBox="0 0 200 200" class="w-72 h-72 -rotate-45 opacity-25 text-brand-limeLight" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="100" cy="100" r="78" />
+            <circle cx="100" cy="100" r="54" />
+            <polygon points="100,18 122,78 182,100 122,122 100,182 78,122 18,100 78,78" />
+            <polygon points="100,18 122,78 182,100 122,122 100,182 78,122 18,100 78,78" transform="rotate(45 100 100)" />
+            <circle cx="100" cy="100" r="18" fill="currentColor" opacity="0.3" />
+          </svg>
+        </div>
+        <!-- Accent small diamonds -->
+        <div class="absolute -top-6 left-20 w-16 h-16 rotate-45 rounded-xl bg-brand-lime shadow-lg"></div>
+        <div class="absolute bottom-6 left-8 w-12 h-12 rotate-45 rounded-lg bg-brand-emerald shadow-md"></div>
+        <div class="absolute top-16 -left-6 w-8 h-8 rotate-45 rounded-md border-2 border-brand-emerald bg-white"></div>
+      </div>
+
+      <!-- Main Cover Content -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-12 lg:px-16 my-auto py-12 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Campus Emblem + Tag -->
+          <div data-anim="slide-left" data-delay="1" class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-brand-mint border border-brand-emerald/15">
+            <div class="w-9 h-9 rounded-xl bg-brand-emerald flex items-center justify-center text-white shadow-sm">
+              <!-- Stylized Islamic Star/Book SVG Emblem -->
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.3L12 15.5 7.1 18l.9-5.3-4-3.9 5.5-.8L12 3z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <p class="text-[11px] font-bold uppercase tracking-widest text-brand-emerald">Seminar Proposal Skripsi • 2026 M / 1448 H</p>
+              <p class="text-xs font-semibold text-brand-dark">Universitas Islam KH. Ruhiat Cipasung Tasikmalaya</p>
+            </div>
+          </div>
+
+          <!-- Main Thesis Title -->
+          <h1 data-anim data-delay="2" class="text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-brand-dark leading-[1.18] tracking-tight">
+            Efektivitas Pembelajaran Pendidikan Agama Islam Berbasis
+            <span class="text-brand-emerald relative inline-block">
+              Ma’rifatunafs
+              <span class="absolute left-0 -bottom-1 w-full h-1.5 bg-brand-lime/60 rounded-full"></span>
+            </span>
+            dalam Mereduksi Perilaku Agresif Murid Terindikasi Geng Motor
+          </h1>
+
+          <!-- Subtitle / Locus -->
+          <p data-anim data-delay="3" class="text-sm sm:text-base lg:text-lg text-slate-600 font-medium max-w-2xl leading-relaxed">
+            (Penelitian di Sekolah <strong class="text-brand-dark">SMK Ash-Shofa Padakembang</strong> Tahun Ajaran 2026–2027) — Diajukan sebagai salah satu syarat mengikuti Ujian Seminar Proposal Skripsi Bidang Ilmu Pendidikan Agama Islam.
+          </p>
+
+          <!-- Presenter Info Card -->
+          <div data-anim="pop" data-delay="4" class="pt-2 flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+              <div class="w-11 h-11 rotate-45 rounded-xl bg-gradient-to-br from-brand-emerald to-brand-lime flex items-center justify-center shadow-md shrink-0">
+                <span class="-rotate-45 text-white font-extrabold text-sm">MA</span>
+              </div>
+              <div>
+                <p class="text-base font-bold text-brand-dark">Muhammad Azmi Huzaimi</p>
+                <p class="text-xs font-semibold text-brand-emerald">NPM: 23110251 • Prodi PAI • Fakultas Tarbiyah</p>
+              </div>
+            </div>
+
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-emerald hover:bg-brand-dark text-white font-bold text-sm shadow-lg shadow-brand-emerald/25 transition-all duration-300 active:scale-95">
+              <span>Mulai Presentasi</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 2: A. LATAR BELAKANG — DATA EMPIRIS NASIONAL & TASIKMALAYA
+         ===================================================================== -->
+    <section class="slide" data-slide="1" data-title="Latar Belakang: Realitas Empiris">
+      <!-- Corner Diamond Ornaments -->
+      <div class="diamond-ornament top-0 right-0 w-44 h-44 overflow-hidden">
+        <div class="w-28 h-28 rotate-45 bg-brand-emerald/90 -mt-14 ml-24 rounded-xl"></div>
+        <div class="w-16 h-16 rotate-45 bg-brand-lime -mt-6 ml-28 rounded-lg"></div>
+      </div>
+      <div class="diamond-ornament top-0 left-0 w-64 h-2.5 bg-gradient-to-r from-brand-dark to-brand-lime"></div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <!-- Section Header -->
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian A • Latar Belakang Penelitian (1/2)</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight mb-6">
+          Eskalasi Perilaku Agresif Remaja &amp; Darurat Geng Motor di Tasikmalaya
+        </h2>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Key Metrics & Animated Charts -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <!-- Top Row Stat Cards -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div data-anim="pop" data-delay="2" class="p-5 rounded-2xl bg-brand-surface border border-brand-emerald/15 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-emerald">KPAI Nasional</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">+9,3% Naik</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-brand-dark">341</span>
+                  <span class="text-xs font-semibold text-slate-500">Kasus (2024) vs 312 (2023)</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Tawuran dan kekerasan antarpelajar meningkat dengan keterlibatan geng jalanan sebagai faktor determinan utama.
+                </p>
+              </div>
+
+              <div data-anim="pop" data-delay="3" class="p-5 rounded-2xl bg-brand-surface border border-brand-emerald/15 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-emerald">KPAID Kab. Tasikmalaya</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Tren Tinggi</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-brand-dark">137</span>
+                  <span class="text-xs font-semibold text-slate-500">Kasus (2024) • 103 (s.d. Agu 2025)</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Angka kekerasan terhadap anak dan remaja di wilayah Tasikmalaya menunjukkan eskalasi nyata di tingkat lokal.
+                </p>
+              </div>
+            </div>
+
+            <!-- Polres Tasikmalaya Kota Bar Visualization -->
+            <div data-anim data-delay="4" class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="text-sm font-extrabold text-brand-dark">Operasi Penertiban Polres Tasikmalaya Kota (Juni 2024)</h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-mint text-brand-emerald">177 Kendaraan Disita</span>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700">Total Anggota Konvoi Geng Motor Diamankan</span>
+                      <span class="text-brand-dark">266 Orang (100%)</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="stat-bar-fill h-full rounded-full bg-brand-dark" style="--target-w: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-brand-emerald">Murid Aktif Tingkat SMA/SMK</span>
+                      <span class="text-brand-emerald">150 Orang (56,4%)</span>
+                    </div>
+                    <div class="w-full h-3.5 rounded-full bg-brand-mint overflow-hidden">
+                      <div class="stat-bar-fill h-full rounded-full bg-gradient-to-r from-brand-emerald to-brand-lime" style="--target-w: 56.4%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fatal Incident Callout -->
+              <div class="mt-4 p-3.5 rounded-xl bg-rose-50/90 border border-rose-200/80 flex items-start gap-3">
+                <div class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">!</div>
+                <p class="text-xs text-rose-950 leading-relaxed">
+                  <strong>Insiden Fatal Cibeureum (September 2024):</strong> Kekerasan geng motor menewaskan seorang pelajar usia 14 tahun dengan ditetapkannya <strong>9 tersangka dari kelompok remaja</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Theoretical Diagnosis of Adolescent Gang Aggression -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div data-anim="slide-right" data-delay="3" class="p-6 rounded-3xl bg-gradient-to-br from-brand-dark via-brand-emerald to-brand-green text-white shadow-xl flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-brand-limeLight text-[11px] font-bold uppercase tracking-wider mb-3">
+                  Analisis Psiko-Sosiologis
+                </span>
+                <h3 class="text-xl font-extrabold leading-snug mb-4">Mengapa Remaja Terjebak Agresi Geng Motor?</h3>
+
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rotate-45 rounded-md bg-brand-lime text-brand-dark flex items-center justify-center shrink-0 mt-1">
+                      <span class="-rotate-45 text-xs font-extrabold">1</span>
+                    </span>
+                    <div>
+                      <p class="text-sm font-bold text-white">Storm &amp; Stress (Sarlito W. Sarwono)</p>
+                      <p class="text-xs text-emerald-100/90 leading-relaxed mt-0.5">Ketidakmatangan regulasi emosi pada fase pencarian jati diri memicu pelampiasan afektif negatif ke agresi fisik &amp; verbal.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rotate-45 rounded-md bg-brand-lime text-brand-dark flex items-center justify-center shrink-0 mt-1">
+                      <span class="-rotate-45 text-xs font-extrabold">2</span>
+                    </span>
+                    <div>
+                      <p class="text-sm font-bold text-white">Konformitas Semu (Togiaratua Nainggolan)</p>
+                      <p class="text-xs text-emerald-100/90 leading-relaxed mt-0.5">Tekanan loyalitas kelompok sebaya berkorelasi positif dengan intensitas agresi demi mempertahankan eksistensi.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rotate-45 rounded-md bg-brand-lime text-brand-dark flex items-center justify-center shrink-0 mt-1">
+                      <span class="-rotate-45 text-xs font-extrabold">3</span>
+                    </span>
+                    <div>
+                      <p class="text-sm font-bold text-white">Sosiologi Hukum Priangan Timur (Vega L. Pratiwi)</p>
+                      <p class="text-xs text-emerald-100/90 leading-relaxed mt-0.5">Aktivitas geng motor di Tasikmalaya kerap berujung konflik sosial &amp; pelanggaran hukum akibat rendahnya kepatuhan norma.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/15 text-xs text-emerald-100 flex items-center justify-between">
+                <span>Lokus Intervensi:</span>
+                <span class="font-bold text-brand-limeLight">SMK As-Shofa Padakembang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 3: A. LATAR BELAKANG — HADIS KEKUATAN DIRI, GAP & IDENTIFIKASI MASALAH
+         ===================================================================== -->
+    <section class="slide" data-slide="2" data-title="Landasan Normatif & Identifikasi Masalah">
+      <div class="diamond-ornament top-0 right-0 w-36 h-36 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-lime/80 -mt-12 ml-20 rounded-xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian A • Latar Belakang Penelitian (2/2)</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Landasan Normatif-Teologis, Kesenjangan PAI &amp; Identifikasi Masalah
+        </h2>
+
+        <!-- INTERACTIVE HADITH 1 CARD (CLICK EVERY ARABIC WORD!) -->
+        <div data-anim="pop" data-delay="2" class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-brand-mint via-white to-brand-mint/60 border-2 border-brand-emerald/20 shadow-md mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-emerald text-white text-[11px] font-bold">Hadis Sahih • HR. Al-Bukhari</span>
+              <span class="text-xs font-semibold text-brand-dark">Hakikat Kekuatan Personal Seorang Muslim</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lime/20 text-brand-dark text-[11px] font-bold animate-pulse">
+              <svg class="w-3.5 h-3.5 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+              Klik setiap kata Arab untuk arti &amp; penjelasan
+            </span>
+          </div>
+
+          <!-- Dynamic Clickable Arabic Container -->
+          <div id="hadith-1-container" class="arabic-container text-xl sm:text-2xl lg:text-[1.7rem] text-right py-2 px-3 rounded-2xl bg-white/80 border border-brand-emerald/10"></div>
+
+          <p class="text-xs sm:text-sm text-slate-600 italic mt-3 leading-relaxed">
+            "Dari Abu Hurairah r.a., bahwasanya Rasulullah Saw. bersabda: 'Bukanlah orang yang kuat itu yang menang dalam pergulatan (perkelahian fisik), sesungguhnya orang yang kuat adalah orang yang mampu mengendalikan dirinya ketika sedang marah'."
+          </p>
+        </div>
+
+        <!-- Bottom Grid: Kesenjangan + Identifikasi & Pembatasan -->
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Kesenjangan & Lokus -->
+          <div data-anim="slide-left" data-delay="3" class="lg:col-span-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-extrabold text-brand-dark flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rotate-45 bg-brand-emerald inline-block"></span>
+              Kesenjangan Pedagogis &amp; Lokus SMK As-Shofa
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong class="text-brand-dark">Abuddin Nata</strong> menegaskan orientasi hakiki PAI adalah <em>tazkiyatun nafs</em>. Namun realitas di lapangan (Aisah &amp; Usman) masih terjebak pada <strong>transfer kognitif &amp; mekanistis</strong>, minim internalisasi regulasi emosi.
+            </p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong class="text-brand-dark">SMK As-Shofa Padakembang</strong> berada di jalur perlintasan antarkecamatan Tasikmalaya. Catatan <em>pre-assessment</em> Guru BK menemukan indikasi keterlibatan sebagian murid dalam geng motor (perkelahian, perselisihan, pelanggaran disiplin).
+            </p>
+            <div class="p-3 rounded-xl bg-brand-mint/70 border border-brand-emerald/15 text-xs text-brand-dark">
+              <strong>Solusi Psiko-Spiritual:</strong> Model PAI berbasis <strong>Ma’rifatunafs</strong> (Al-Ghazali) beririsan langsung dengan regulasi emosi (Buss &amp; Perry; Priyadi et al.) untuk mereduksi agresi secara terukur.
+            </div>
+          </div>
+
+          <!-- 5 Identifikasi Masalah & Pembatasan -->
+          <div data-anim="slide-right" data-delay="4" class="lg:col-span-7 p-5 rounded-2xl bg-brand-surface border border-brand-emerald/15 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-brand-dark mb-3 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rotate-45 bg-brand-lime inline-block"></span>
+                5 Identifikasi Masalah Utama
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80"><strong class="text-brand-emerald">01.</strong> Tingginya agresi fisik, verbal, kemarahan &amp; permusuhan murid geng motor.</div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80"><strong class="text-brand-emerald">02.</strong> Kuatnya konformitas sebaya yang melegitimasi kekerasan sebagai eksistensi.</div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80"><strong class="text-brand-emerald">03.</strong> Rendahnya kontrol diri &amp; regulasi emosi batiniah saat terprovokasi.</div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80"><strong class="text-brand-emerald">04.</strong> Pembelajaran PAI reguler masih dominan teoretis-kognitif.</div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 sm:col-span-2"><strong class="text-brand-emerald">05.</strong> Belum adanya intervensi psiko-spiritual Islam terstruktur yang diuji kuantitatif-eksperimental.</div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-brand-emerald/15 text-[11px] text-slate-600 flex flex-wrap gap-2">
+              <span class="font-bold text-brand-dark">Batasan Kajian:</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">X: PAI Ma’rifatunafs (6 Sesi)</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">Y: 4 Dimensi Buss &amp; Perry</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">Subjek: Murid Laki-laki SMK As-Shofa</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">Kuasi Eksperimen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 4: B. RUMUSAN MASALAH & C. TUJUAN PENELITIAN
+         ===================================================================== -->
+    <section class="slide" data-slide="3" data-title="Rumusan Masalah & Tujuan">
+      <div class="diamond-ornament bottom-0 right-0 w-56 h-56 overflow-hidden opacity-80">
+        <div class="w-40 h-40 rotate-45 bg-brand-mint mt-24 ml-24 rounded-2xl border-2 border-brand-lime/40"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian B &amp; C • Fokus Penelitian</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Rumusan Masalah &amp; Tujuan Penelitian
+        </h2>
+
+        <!-- Tujuan Umum Banner -->
+        <div data-anim="pop" data-delay="2" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-brand-dark to-brand-emerald text-white shadow-lg mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-11 h-11 rotate-45 rounded-xl bg-brand-lime text-brand-dark flex items-center justify-center shrink-0 ml-2">
+            <span class="-rotate-45 font-extrabold text-sm">TU</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand-limeLight">Tujuan Umum Penelitian</p>
+            <p class="text-sm sm:text-base font-semibold leading-snug mt-0.5">
+              Menguji dan menganalisis secara empiris efektivitas pembelajaran PAI berbasis Ma’rifatunafs dalam mereduksi perilaku agresif murid terindikasi geng motor di SMK As-Shofa Padakembang Kabupaten Tasikmalaya.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Paired Cards: Rumusan Masalah <-> Tujuan Khusus -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Pair 1 -->
+          <div data-anim data-delay="3" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand-emerald/40 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-7 h-7 rotate-45 rounded-lg bg-brand-emerald text-white flex items-center justify-center shrink-0">
+                <span class="-rotate-45 text-xs font-bold">01</span>
+              </span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Baseline (Pretest)</span>
+            </div>
+            <p class="text-sm font-bold text-brand-dark leading-snug mb-2">
+              Bagaimana tingkat perilaku agresif murid terindikasi geng motor sebelum (pretest) diterapkan pembelajaran PAI berbasis Ma’rifatunafs?
+            </p>
+            <p class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+              <strong class="text-brand-emerald">Tujuan Khusus 1:</strong> Mengidentifikasi tingkat perilaku agresif murid sebelum (pretest) diberikan perlakuan.
+            </p>
+          </div>
+
+          <!-- Pair 2 -->
+          <div data-anim data-delay="4" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand-emerald/40 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-7 h-7 rotate-45 rounded-lg bg-brand-emerald text-white flex items-center justify-center shrink-0">
+                <span class="-rotate-45 text-xs font-bold">02</span>
+              </span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Pasca-Intervensi (Posttest)</span>
+            </div>
+            <p class="text-sm font-bold text-brand-dark leading-snug mb-2">
+              Bagaimana tingkat perilaku agresif murid terindikasi geng motor setelah (posttest) diterapkan pembelajaran PAI berbasis Ma’rifatunafs?
+            </p>
+            <p class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+              <strong class="text-brand-emerald">Tujuan Khusus 2:</strong> Mengidentifikasi tingkat perilaku agresif murid setelah (posttest) diberikan perlakuan.
+            </p>
+          </div>
+
+          <!-- Pair 3 -->
+          <div data-anim data-delay="5" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand-emerald/40 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-7 h-7 rotate-45 rounded-lg bg-brand-lime text-brand-dark flex items-center justify-center shrink-0">
+                <span class="-rotate-45 text-xs font-bold">03</span>
+              </span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Uji Signifikansi Komparatif</span>
+            </div>
+            <p class="text-sm font-bold text-brand-dark leading-snug mb-2">
+              Apakah terdapat perbedaan yang signifikan antara tingkat perilaku agresif sebelum dan setelah diterapkannya pembelajaran PAI berbasis Ma’rifatunafs?
+            </p>
+            <p class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+              <strong class="text-brand-emerald">Tujuan Khusus 3:</strong> Menganalisis signifikansi perbedaan tingkat perilaku agresif sebelum dan setelah perlakuan.
+            </p>
+          </div>
+
+          <!-- Pair 4 -->
+          <div data-anim data-delay="6" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand-emerald/40 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-7 h-7 rotate-45 rounded-lg bg-brand-lime text-brand-dark flex items-center justify-center shrink-0">
+                <span class="-rotate-45 text-xs font-bold">04</span>
+              </span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Besaran Efektivitas (N-Gain &amp; Cohen's d)</span>
+            </div>
+            <p class="text-sm font-bold text-brand-dark leading-snug mb-2">
+              Seberapa besar tingkat efektivitas pembelajaran PAI berbasis Ma’rifatunafs dalam mereduksi perilaku agresif murid di SMK As-Shofa?
+            </p>
+            <p class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+              <strong class="text-brand-emerald">Tujuan Khusus 4:</strong> Mengukur besaran efektivitas berdasarkan <em>Normalized Gain</em> (N-Gain) dan <em>effect size</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 5: D. MANFAAT PENELITIAN (TEORETIS & PRAKTIS)
+         ===================================================================== -->
+    <section class="slide" data-slide="4" data-title="Manfaat Penelitian">
+      <div class="diamond-ornament top-0 left-0 w-40 h-40 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-lime/75 -mt-12 -ml-12 rounded-xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian D • Kontribusi Akademis &amp; Sosial</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight mb-6">
+          Manfaat Penelitian (Teoretis &amp; Praktis)
+        </h2>
+
+        <!-- Manfaat Teoretis -->
+        <div data-anim="pop" data-delay="2" class="p-5 rounded-2xl bg-brand-mint border border-brand-emerald/20 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-brand-emerald text-white flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-brand-dark uppercase tracking-wider">1. Manfaat Teoretis (Akademis / Ilmiah)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Memberikan kontribusi konseptual bagi pengembangan didaktik &amp; metodologi PAI dalam mengintegrasikan ajaran <strong>tasawuf amali (Ma’rifatunafs)</strong> dengan <strong>teori psikologi regulasi emosi remaja</strong>, serta memperkaya khazanah Fakultas Tarbiyah mengenai intervensi psiko-spiritual berbasis bukti kuantitatif eksperimental.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Manfaat Praktis (Reference-inspired Emerald Chevron/Diamond Cards!) -->
+        <h3 data-anim data-delay="2" class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">2. Manfaat Praktis (Transformasi Sosial)</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div data-anim="pop" data-delay="3" class="relative pt-6">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rotate-45 rounded-xl bg-brand-lime shadow-md flex items-center justify-center z-10">
+              <span class="-rotate-45 text-brand-dark font-extrabold text-sm">01</span>
+            </div>
+            <div class="chevron-card bg-gradient-to-b from-brand-dark to-brand-emerald text-white pt-10 pb-10 px-5 rounded-t-2xl h-full shadow-lg">
+              <h4 class="text-sm font-extrabold text-center text-brand-limeLight mb-2">Bagi Guru PAI</h4>
+              <p class="text-xs text-emerald-50/95 text-center leading-relaxed">
+                Menyediakan modul pembelajaran aplikatif yang memadukan internalisasi nilai akhlak dengan pengenalan diri untuk mengontrol dorongan emosi murid di kelas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div data-anim="pop" data-delay="4" class="relative pt-6">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rotate-45 rounded-xl bg-brand-lime shadow-md flex items-center justify-center z-10">
+              <span class="-rotate-45 text-brand-dark font-extrabold text-sm">02</span>
+            </div>
+            <div class="chevron-card bg-gradient-to-b from-brand-emerald to-brand-green text-white pt-10 pb-10 px-5 rounded-t-2xl h-full shadow-lg">
+              <h4 class="text-sm font-extrabold text-center text-brand-limeLight mb-2">Sekolah &amp; Guru BK</h4>
+              <p class="text-xs text-emerald-50/95 text-center leading-relaxed">
+                Menyajikan alternatif tindakan preventif-rehabilitatif yang humanis dalam menangani murid yang terlibat geng motor guna mencegah tawuran pelajar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div data-anim="pop" data-delay="5" class="relative pt-6">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rotate-45 rounded-xl bg-brand-lime shadow-md flex items-center justify-center z-10">
+              <span class="-rotate-45 text-brand-dark font-extrabold text-sm">03</span>
+            </div>
+            <div class="chevron-card bg-gradient-to-b from-brand-dark to-brand-emerald text-white pt-10 pb-10 px-5 rounded-t-2xl h-full shadow-lg">
+              <h4 class="text-sm font-extrabold text-center text-brand-limeLight mb-2">Bagi Peserta Didik</h4>
+              <p class="text-xs text-emerald-50/95 text-center leading-relaxed">
+                Membantu murid mengenali potensi diri, meredam dorongan impulsif agresi, dan melepaskan ketergantungan konformitas negatif pada kelompok geng motor.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div data-anim="pop" data-delay="6" class="relative pt-6">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rotate-45 rounded-xl bg-brand-lime shadow-md flex items-center justify-center z-10">
+              <span class="-rotate-45 text-brand-dark font-extrabold text-sm">04</span>
+            </div>
+            <div class="chevron-card bg-gradient-to-b from-brand-emerald to-brand-green text-white pt-10 pb-10 px-5 rounded-t-2xl h-full shadow-lg">
+              <h4 class="text-sm font-extrabold text-center text-brand-limeLight mb-2">Peneliti Selanjutnya</h4>
+              <p class="text-xs text-emerald-50/95 text-center leading-relaxed">
+                Menyediakan landasan metodologis dan rujukan empiris untuk mengembangkan intervensi psiko-spiritual serupa pada populasi peserta didik yang lebih luas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 6: E. LANDASAN TEORI (1) — PAI BERBASIS MA'RIFATUNAFS & HADIS MUHASABAH
+         ===================================================================== -->
+    <section class="slide" data-slide="5" data-title="Teori Ma'rifatunafs & Hadis Muhasabah">
+      <div class="diamond-ornament top-0 right-0 w-44 h-44 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-emerald/85 -mt-12 ml-24 rounded-xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian E • Landasan Teori — Variabel Bebas (X)</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Pembelajaran PAI Berbasis Ma’rifatunafs (Al-Ghazali)
+        </h2>
+
+        <!-- Interactive Hadith 2 (Syaddad bin Aus) -->
+        <div data-anim="pop" data-delay="2" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-brand-mint via-white to-brand-mint/50 border-2 border-brand-emerald/20 shadow-sm mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-brand-emerald text-white text-[11px] font-bold">Hadis Muhasabah • HR. At-Tirmidzi (Syaddad bin Aus r.a.)</span>
+            <span class="text-[11px] font-bold text-brand-emerald bg-brand-lime/20 px-3 py-1 rounded-full">Klik kata Arab untuk bedah makna</span>
+          </div>
+          <div id="hadith-2-container" class="arabic-container text-lg sm:text-2xl text-right py-1.5 px-3 rounded-2xl bg-white/80 border border-brand-emerald/10"></div>
+          <p class="text-xs text-slate-600 italic mt-2">
+            "Orang yang cerdas dan bijak adalah orang yang mampu mengoreksi/mengendalikan dirinya (ber-muhasabah) serta beramal untuk kehidupan setelah mati, sedangkan orang yang lemah adalah orang yang memperturutkan hawa nafsunya kemudian berangan-angan kosong kepada Allah."
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Left: Adagium + 3 Tingkatan Nafsu -->
+          <div data-anim="slide-left" data-delay="3" class="lg:col-span-6 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <span class="text-xs font-extrabold text-brand-dark">Kaidah Kimiyatus Sa’adah (Imam Al-Ghazali)</span>
+              <div id="adagium-container" class="arabic-container text-lg sm:text-xl"></div>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200/70">
+                <strong class="text-rose-800">1. Nafsu Ammarah (al-Ammarah bi al-Su’):</strong> Jiwa yang tunduk pada amarah &amp; dorongan destruktif (<em>bahimiyyah</em> &amp; <em>sabbu’iyyah</em>).
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+                <strong class="text-amber-800">2. Nafsu Lawwamah:</strong> Jiwa yang mengalami kesadaran reflektif, penyesalan, dan mencela diri saat terjerumus dosa.
+              </div>
+              <div class="p-3 rounded-xl bg-brand-mint border border-brand-emerald/20">
+                <strong class="text-brand-emerald">3. Nafsu Muthma’innah:</strong> Jiwa yang tenang, fitrah ketuhanan (<em>rabbaniyyah</em>), mampu mengendalikan amarah secara matang melalui <em>takhalli</em> &amp; <em>tahalli</em> (Rusydi, Fauzi et al.).
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 4 Sintaks Operasional Pembelajaran -->
+          <div data-anim="slide-right" data-delay="4" class="lg:col-span-6 p-5 rounded-2xl bg-brand-dark text-white shadow-lg flex flex-col justify-between">
+            <h3 class="text-sm font-extrabold text-brand-limeLight uppercase tracking-wider mb-3">
+              4 Sintaks Operasional PAI Berbasis Ma’rifatunafs
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="text-[11px] font-bold text-brand-limeLight">Tahap 01</span>
+                <p class="text-sm font-extrabold mt-0.5">Ta’aruf al-Dzat</p>
+                <p class="text-[11px] text-emerald-100/90 mt-1">Pengenalan eksistensi, asal kejadian, dan hakikat diri sebagai insan.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="text-[11px] font-bold text-brand-limeLight">Tahap 02</span>
+                <p class="text-sm font-extrabold mt-0.5">Tasykhis al-Nafs</p>
+                <p class="text-[11px] text-emerald-100/90 mt-1">Identifikasi &amp; pemetaan karakter nafsu (ammarah, lawwamah, muthma’innah).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="text-[11px] font-bold text-brand-limeLight">Tahap 03</span>
+                <p class="text-sm font-extrabold mt-0.5">Riyadhah wa Muhasabah</p>
+                <p class="text-[11px] text-emerald-100/90 mt-1">Latihan rohani, zikir peredam amarah, dan refleksi diri harian.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="text-[11px] font-bold text-brand-limeLight">Tahap 04</span>
+                <p class="text-sm font-extrabold mt-0.5">Tazkiyah wa Ta’amul</p>
+                <p class="text-[11px] text-emerald-100/90 mt-1">Pembersihan jiwa (<em>takhalli</em>) dan aksi moral akhlak terpuji dalam pergaulan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 7: E. LANDASAN TEORI (2) — PERILAKU AGRESIF & HADIS LARANGAN MARAH
+         ===================================================================== -->
+    <section class="slide" data-slide="6" data-title="Teori Perilaku Agresif & Hadis Marah">
+      <div class="diamond-ornament bottom-0 left-0 w-44 h-44 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-lime/70 mt-28 -ml-12 rounded-xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian E • Landasan Teori — Variabel Terikat (Y)</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Perilaku Agresif (Buss &amp; Perry), Regulasi Emosi &amp; Larangan Marah
+        </h2>
+
+        <!-- Interactive Hadith 3 (La Taghdhab) -->
+        <div data-anim="pop" data-delay="2" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-brand-mint via-white to-brand-mint/50 border-2 border-brand-emerald/20 shadow-sm mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-brand-emerald text-white text-[11px] font-bold">Hadis Pengendalian Amarah • HR. Al-Bukhari (Abu Hurairah r.a.)</span>
+            <span class="text-[11px] font-bold text-brand-emerald bg-brand-lime/20 px-3 py-1 rounded-full">Klik setiap kata Arab untuk arti &amp; penjelasan</span>
+          </div>
+          <div id="hadith-3-container" class="arabic-container text-xl sm:text-2xl lg:text-[1.7rem] text-right py-1.5 px-3 rounded-2xl bg-white/80 border border-brand-emerald/10"></div>
+          <p class="text-xs sm:text-sm text-slate-600 italic mt-2">
+            "Dari Abu Hurairah r.a., bahwasanya ada seorang laki-laki berkata kepada Nabi Saw.: 'Berilah aku wasiat.' Nabi bersabda: 'Janganlah engkau marah.' Lelaki itu mengulangi permintaannya berulang kali, dan Nabi tetap bersabda: 'Janganlah engkau marah'."
+          </p>
+        </div>
+
+        <!-- 4 Dimensions of Buss & Perry + Regulasi Emosi -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div data-anim="pop" data-delay="3" class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-8 h-8 rotate-45 rounded-lg bg-brand-dark text-white flex items-center justify-center mb-3 ml-1">
+              <span class="-rotate-45 text-xs font-extrabold">F</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-brand-dark">Physical Aggression</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Tindakan nyata melukai orang lain secara badaniah, memukul, membawa senjata, atau merusak fasilitas fisik.</p>
+          </div>
+          <div data-anim="pop" data-delay="4" class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-8 h-8 rotate-45 rounded-lg bg-brand-emerald text-white flex items-center justify-center mb-3 ml-1">
+              <span class="-rotate-45 text-xs font-extrabold">V</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-brand-dark">Verbal Aggression</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Menyerang orang lain melalui makian, kata kotor, intimidasi, umpatan, atau bentakan kepada guru/kawan.</p>
+          </div>
+          <div data-anim="pop" data-delay="5" class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-8 h-8 rotate-45 rounded-lg bg-brand-green text-white flex items-center justify-center mb-3 ml-1">
+              <span class="-rotate-45 text-xs font-extrabold">A</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-brand-dark">Anger (Kemarahan)</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Aspek afektif fisiologis berupa luapan amarah, emosi meledak-ledak, dan ketegangan batin saat terprovokasi.</p>
+          </div>
+          <div data-anim="pop" data-delay="6" class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-8 h-8 rotate-45 rounded-lg bg-brand-lime text-brand-dark flex items-center justify-center mb-3 ml-1">
+              <span class="-rotate-45 text-xs font-extrabold">H</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-brand-dark">Hostility (Permusuhan)</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Aspek kognitif berupa prasangka buruk, kecurigaan berlebihan, dendam antarkelompok, dan sinisme sosial.</p>
+          </div>
+        </div>
+
+        <div data-anim data-delay="7" class="p-4 rounded-2xl bg-brand-surface border border-brand-emerald/15 text-xs text-slate-700 leading-relaxed">
+          <strong class="text-brand-dark">Regulasi Emosi &amp; Deindividuasi Kelompok:</strong> Sarwono menyoroti krisis identitas remaja; Nainggolan menekankan <em>deindividuasi</em> (hilangnya kesadaran moral pribadi dalam kelompok massa); dan Priyadi et al. (2024) membuktikan remaja geng motor dengan regulasi emosi rendah memiliki skor agresi fisik dan kemarahan sangat tinggi.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 8: E. KERANGKA BERPIKIR (INTERACTIVE FLOW)
+         ===================================================================== -->
+    <section class="slide" data-slide="7" data-title="Kerangka Berpikir">
+      <div class="diamond-ornament top-0 right-0 w-44 h-44 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-emerald -mt-12 ml-24 rounded-xl"></div>
+        <div class="w-14 h-14 rotate-45 bg-brand-lime -mt-4 ml-28 rounded-lg"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian E.2 • Alur Logika Kausalitas</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight mb-6">
+          Bagan Kerangka Berpikir Penelitian
+        </h2>
+
+        <!-- Interactive 3-Stage Flow Diagram -->
+        <div class="grid lg:grid-cols-11 gap-4 items-center">
+          <!-- Box X -->
+          <div data-anim="slide-left" data-delay="2" class="lg:col-span-4 p-6 rounded-3xl bg-gradient-to-br from-brand-dark to-brand-emerald text-white shadow-xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-lime text-brand-dark text-[11px] font-extrabold uppercase tracking-wider mb-3">Variabel Bebas (X)</span>
+            <h3 class="text-lg font-extrabold leading-snug mb-4">Pembelajaran PAI Berbasis Ma’rifatunafs</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/12 border border-white/15 flex items-center gap-2.5">
+                <span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>
+                <span><strong>Ta’aruf al-Dzat</strong> (Pengenalan Diri)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/12 border border-white/15 flex items-center gap-2.5">
+                <span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>
+                <span><strong>Tasykhis al-Nafs</strong> (Pemetaan Nafsu)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/12 border border-white/15 flex items-center gap-2.5">
+                <span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>
+                <span><strong>Riyadhah wa Muhasabah</strong> (Refleksi)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/12 border border-white/15 flex items-center gap-2.5">
+                <span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>
+                <span><strong>Tazkiyah wa Ta’amul</strong> (Aksi Moral)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Mediator / Process -->
+          <div data-anim="pop" data-delay="3" class="lg:col-span-3 flex flex-col items-center justify-center text-center py-4 px-3">
+            <div class="hidden lg:flex items-center gap-1 text-brand-emerald mb-3">
+              <span class="w-8 h-0.5 bg-brand-emerald"></span>
+              <span class="w-3 h-3 rotate-45 bg-brand-lime"></span>
+              <span class="w-8 h-0.5 bg-brand-emerald"></span>
+            </div>
+            <div class="p-5 rounded-3xl bg-brand-mint border-2 border-brand-emerald/25 shadow-md w-full">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald mb-1">Mekanisme Transformasi</p>
+              <p class="text-sm font-extrabold text-brand-dark">Nafsu Ammarah → Muthma’innah</p>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Memperkuat sistem kontrol diri internal &amp; regulasi emosi adaptif saat menghadapi provokasi lingkungan.
+              </p>
+            </div>
+            <div class="hidden lg:flex items-center gap-1 text-brand-emerald mt-3">
+              <span class="w-8 h-0.5 bg-brand-emerald"></span>
+              <svg class="w-5 h-5 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </div>
+          </div>
+
+          <!-- Box Y -->
+          <div data-anim="slide-right" data-delay="4" class="lg:col-span-4 p-6 rounded-3xl bg-white border-2 border-brand-emerald/30 shadow-xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-mint text-brand-emerald text-[11px] font-extrabold uppercase tracking-wider mb-3">Variabel Terikat (Y)</span>
+            <h3 class="text-lg font-extrabold text-brand-dark leading-snug mb-4">Reduksi Perilaku Agresif Murid Geng Motor</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-brand-surface border border-brand-emerald/15 flex items-center justify-between">
+                <span class="font-bold text-brand-dark">Physical Aggression</span>
+                <span class="text-brand-emerald font-extrabold">↓ Menurun</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-brand-surface border border-brand-emerald/15 flex items-center justify-between">
+                <span class="font-bold text-brand-dark">Verbal Aggression</span>
+                <span class="text-brand-emerald font-extrabold">↓ Menurun</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-brand-surface border border-brand-emerald/15 flex items-center justify-between">
+                <span class="font-bold text-brand-dark">Anger (Kemarahan)</span>
+                <span class="text-brand-emerald font-extrabold">↓ Menurun</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-brand-surface border border-brand-emerald/15 flex items-center justify-between">
+                <span class="font-bold text-brand-dark">Hostility (Permusuhan)</span>
+                <span class="text-brand-emerald font-extrabold">↓ Menurun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p data-anim data-delay="5" class="text-center text-xs text-slate-500 mt-6">
+          <em>Sumber: Diolah oleh peneliti berdasarkan teori Al-Ghazali (2020), Buss &amp; Perry (1992), dan Priyadi et al. (2024).</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 9: E.3 LITERATURE REVIEW (8 PENELITIAN) & GAP ANALYSIS / NOVELTY
+         ===================================================================== -->
+    <section class="slide" data-slide="8" data-title="Penelitian Relevan & Novelty">
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian E.3 • Sintesis Literatur &amp; Kebaruan</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">
+              8 Penelitian Relevan &amp; Gap Analysis (Novelty)
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex items-center gap-1.5 bg-brand-surface p-1 rounded-xl border border-slate-200 text-xs font-bold">
+            <button onclick="filterLit('all')" class="lit-filter-btn px-3 py-1.5 rounded-lg bg-brand-emerald text-white transition-all" data-filter="all">Semua (8)</button>
+            <button onclick="filterLit('kualitatif')" class="lit-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-white transition-all" data-filter="kualitatif">Kualitatif (6)</button>
+            <button onclick="filterLit('kuantitatif')" class="lit-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-white transition-all" data-filter="kuantitatif">Kuantitatif (2)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Literature Table -->
+        <div data-anim data-delay="2" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden mb-5">
+          <div class="overflow-x-auto max-h-[42vh]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-brand-dark text-white sticky top-0 z-10">
+                <tr>
+                  <th class="py-3 px-3.5 font-bold">No</th>
+                  <th class="py-3 px-3.5 font-bold">Peneliti &amp; Tahun</th>
+                  <th class="py-3 px-3.5 font-bold">Pendekatan</th>
+                  <th class="py-3 px-3.5 font-bold">Temuan Utama</th>
+                  <th class="py-3 px-3.5 font-bold">Kontribusi &amp; Distingsi</th>
+                </tr>
+              </thead>
+              <tbody id="lit-table-body" class="divide-y divide-slate-100">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Novelty Callout -->
+        <div data-anim="pop" data-delay="3" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-brand-dark via-brand-emerald to-brand-green text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="px-3.5 py-2 rounded-xl bg-brand-lime text-brand-dark font-extrabold text-xs uppercase tracking-wider shrink-0">
+            Gap &amp; Novelty
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-emerald-50">
+            Kajian terdahulu mengenai <strong>Ma’rifatunafs</strong> terkonsentrasi pada telaah pustaka kualitatif/hermeneutik tanpa uji perlakuan. Penelitian ini mengisi kekosongan tersebut melalui <strong>pengujian kuasi eksperimen kuantitatif</strong> (<em>Non-equivalent Pretest-Posttest Control Group Design</em>) pada murid terindikasi geng motor secara terukur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10: F. HIPOTESIS & G.1-2 PENDEKATAN, DESAIN, LOKASI & WAKTU
+         ===================================================================== -->
+    <section class="slide" data-slide="9" data-title="Hipotesis & Desain Kuasi Eksperimen">
+      <div class="diamond-ornament top-0 right-0 w-40 h-40 overflow-hidden">
+        <div class="w-24 h-24 rotate-45 bg-brand-lime/75 -mt-12 ml-20 rounded-xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian F &amp; G.1–2 • Hipotesis &amp; Metodologi</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Hipotesis Penelitian &amp; Desain Kuasi Eksperimen
+        </h2>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Left: Hipotesis Konseptual & Statistik -->
+          <div data-anim="slide-left" data-delay="2" class="lg:col-span-6 space-y-4">
+            <div class="p-4 rounded-2xl bg-brand-mint border border-brand-emerald/20">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald">1. Hipotesis Konseptual</span>
+              <p class="text-xs sm:text-sm font-bold text-brand-dark mt-1 leading-relaxed">
+                Pembelajaran PAI berbasis Ma’rifatunafs efektif dalam mereduksi perilaku agresif murid terindikasi geng motor di SMK As-Shofa Padakembang.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald">2. Hipotesis Statistik</span>
+
+              <div class="p-3.5 rounded-xl bg-brand-surface border border-brand-emerald/10">
+                <p class="text-xs font-extrabold text-brand-dark mb-1">A. Komparatif Kelompok Eksperimen (Pretest vs Posttest)</p>
+                <p class="text-xs text-slate-700 font-mono"><strong>H₀ :</strong> μ<sub>pre</sub> = μ<sub>post</sub> <span class="font-sans text-slate-500">(Tidak ada perbedaan signifikan)</span></p>
+                <p class="text-xs text-brand-emerald font-mono mt-1"><strong>Hₐ :</strong> μ<sub>pre</sub> &gt; μ<sub>post</sub> <span class="font-sans font-semibold">(Penurunan skor agresi signifikan)</span></p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-brand-surface border border-brand-emerald/10">
+                <p class="text-xs font-extrabold text-brand-dark mb-1">B. Komparatif Antarkelompok (Posttest Eksperimen vs Kontrol)</p>
+                <p class="text-xs text-slate-700 font-mono"><strong>H₀ :</strong> μ<sub>post(eks)</sub> = μ<sub>post(kon)</sub> <span class="font-sans text-slate-500">(Tidak ada perbedaan signifikan)</span></p>
+                <p class="text-xs text-brand-emerald font-mono mt-1"><strong>Hₐ :</strong> μ<sub>post(eks)</sub> &lt; μ<sub>post(kon)</sub> <span class="font-sans font-semibold">(Skor eksperimen lebih rendah signifikan)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quasi-Experimental Design Diagram + Lokasi/Waktu -->
+          <div data-anim="slide-right" data-delay="3" class="lg:col-span-6 flex flex-col gap-4">
+            <div class="p-5 rounded-2xl bg-brand-dark text-white shadow-lg">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-limeLight">Pendekatan Kuantitatif • Kuasi Eksperimen</span>
+              <h3 class="text-base font-extrabold mt-0.5 mb-4">Non-equivalent Pretest-Posttest Control Group Design</h3>
+
+              <!-- Visual Formula -->
+              <div class="space-y-3 font-mono text-xs sm:text-sm">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/10 border border-white/15">
+                  <span class="font-sans font-bold text-brand-limeLight w-28 shrink-0">Eksperimen</span>
+                  <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-white text-brand-dark font-bold">O₁</span>
+                    <span>→</span>
+                    <span class="px-3 py-1 rounded-lg bg-brand-lime text-brand-dark font-extrabold">X (6 Sesi)</span>
+                    <span>→</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white text-brand-dark font-bold">O₂</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/10 border border-white/15">
+                  <span class="font-sans font-bold text-emerald-200 w-28 shrink-0">Kontrol</span>
+                  <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/90 text-brand-dark font-bold">O₃</span>
+                    <span>→</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/20 text-white font-bold">– (Reguler)</span>
+                    <span>→</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/90 text-brand-dark font-bold">O₄</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-emerald-100/85 mt-3">
+                O₁ &amp; O₃: Pretest • X: PAI Berbasis Ma’rifatunafs • (–): PAI Konvensional • O₂ &amp; O₄: Posttest.
+              </p>
+            </div>
+
+            <!-- Lokasi & Waktu -->
+            <div class="grid sm:grid-cols-2 gap-3 flex-1">
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald">Lokasi Penelitian</p>
+                <p class="text-sm font-extrabold text-brand-dark mt-1">SMK As-Shofa Padakembang</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Jl. Cilampunghilir, Desa Padakembang, Kec. Padakembang, Kab. Tasikmalaya, Jawa Barat.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald">Waktu Penelitian</p>
+                <p class="text-sm font-extrabold text-brand-dark mt-1">3 Bulan (Genap 2026/2027)</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Mencakup fase pra-eksperimen, perlakuan 6 pertemuan, pasca-eksperimen, &amp; komputasi statistik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11: G.3-5 POPULASI, SAMPEL, OPERASIONALISASI VARIABEL & TAHAPAN
+         ===================================================================== -->
+    <section class="slide" data-slide="10" data-title="Sampel, Variabel & Tahapan">
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian G.3–5 • Subjek, Variabel &amp; Prosedur</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Populasi, Sampel, Operasionalisasi Variabel &amp; Tahap Penelitian
+        </h2>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Left: Populasi & Sampel -->
+          <div data-anim="pop" data-delay="2" class="lg:col-span-5 p-5 rounded-2xl bg-brand-surface border border-brand-emerald/15 space-y-4">
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <p class="text-2xl font-extrabold text-brand-dark">60</p>
+                <p class="text-[11px] font-bold text-slate-500">Populasi</p>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-emerald text-white">
+                <p class="text-2xl font-extrabold">20</p>
+                <p class="text-[11px] font-bold text-emerald-100">Eksperimen</p>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-dark text-white">
+                <p class="text-2xl font-extrabold">20</p>
+                <p class="text-[11px] font-bold text-brand-limeLight">Kontrol</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald mb-2">Purposive Sampling (n = 40) • 4 Kriteria Inklusi:</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>Murid laki-laki kelas X atau XI SMK As-Shofa.</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>Memiliki catatan penanganan geng motor dari Guru BK.</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>Skor pretest perilaku agresif kategori sedang / tinggi.</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rotate-45 bg-brand-lime shrink-0"></span>Bersedia menandatangani <em>informed consent</em>.</li>
+              </ul>
+            </div>
+
+            <!-- 3 Tahap Penelitian -->
+            <div class="pt-3 border-t border-brand-emerald/15">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald mb-2">3 Tahap Pelaksanaan</h3>
+              <div class="grid grid-cols-3 gap-2 text-[11px]">
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                  <strong class="text-brand-dark block">1. Persiapan</strong>
+                  Modul, angket, uji validitas &amp; reliabilitas.
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                  <strong class="text-brand-dark block">2. Pelaksanaan</strong>
+                  Pretest, 6 sesi intervensi + lembar muhasabah.
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                  <strong class="text-brand-dark block">3. Evaluasi</strong>
+                  Posttest, tabulasi, uji t, N-Gain &amp; pelaporan.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Tabel 2 Operasionalisasi Variabel -->
+          <div data-anim="slide-right" data-delay="3" class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col">
+            <div class="px-5 py-3 bg-brand-dark text-white text-xs font-extrabold uppercase tracking-wider">
+              Tabel 2: Operasionalisasi Variabel, Dimensi &amp; Indikator Empiris
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-brand-mint text-brand-dark">
+                  <tr>
+                    <th class="py-2.5 px-3.5 font-extrabold">Variabel</th>
+                    <th class="py-2.5 px-3.5 font-extrabold">Dimensi</th>
+                    <th class="py-2.5 px-3.5 font-extrabold">Indikator Empiris</th>
+                    <th class="py-2.5 px-3.5 font-extrabold">Skala</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-3 px-3.5 font-bold text-brand-emerald align-top">Variabel Bebas (X)<br/><span class="font-normal text-slate-600">PAI Berbasis Ma’rifatunafs</span></td>
+                    <td class="py-3 px-3.5 align-top space-y-1">
+                      <div>• Ta’aruf al-Dzat</div>
+                      <div>• Tasykhis al-Nafs</div>
+                      <div>• Riyadhah &amp; Muhasabah</div>
+                      <div>• Tazkiyah &amp; Ta’amul</div>
+                    </td>
+                    <td class="py-3 px-3.5 align-top space-y-1 text-slate-600">
+                      <div>• Pengenalan asal kejadian &amp; hakikat insan</div>
+                      <div>• Pemetaan nafsu ammarah, lawwamah, muthma’innah</div>
+                      <div>• Latihan zikir peredam amarah &amp; muhasabah harian</div>
+                      <div>• Pembersihan sifat tercela &amp; aksi akhlak terpuji</div>
+                    </td>
+                    <td class="py-3 px-3.5 align-top font-semibold text-brand-dark">Nominal / Perlakuan (6 Sesi)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3.5 font-bold text-brand-dark align-top">Variabel Terikat (Y)<br/><span class="font-normal text-slate-600">Perilaku Agresif Murid</span></td>
+                    <td class="py-3 px-3.5 align-top space-y-1">
+                      <div>• Agresi Fisik</div>
+                      <div>• Agresi Verbal</div>
+                      <div>• Kemarahan (Anger)</div>
+                      <div>• Permusuhan (Hostility)</div>
+                    </td>
+                    <td class="py-3 px-3.5 align-top space-y-1 text-slate-600">
+                      <div>• Menyerang fisik, merusak benda, senjata</div>
+                      <div>• Memaki, mengancam, membentak guru/kawan</div>
+                      <div>• Emosi meledak, tersulut saat disalip motor</div>
+                      <div>• Curiga, menaruh dendam antarkelompok motor</div>
+                    </td>
+                    <td class="py-3 px-3.5 align-top font-semibold text-brand-dark">Interval (Likert 4 Poin)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12: G.6-8 INSTRUMEN, VALIDITAS-RELIABILITAS & ANALISIS DATA
+         ===================================================================== -->
+    <section class="slide" data-slide="11" data-title="Instrumen & Teknik Analisis Data">
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 my-auto py-8">
+        <div data-anim="slide-left" data-delay="1" class="flex items-center gap-3 mb-2">
+          <span class="w-3.5 h-3.5 rotate-45 bg-brand-lime rounded-[3px] inline-block"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Bagian G.6–8 • Pengukuran &amp; Komputasi Statistik</span>
+        </div>
+        <h2 data-anim data-delay="1" class="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight mb-5">
+          Instrumen (Kisi-Kisi), Validitas–Reliabilitas &amp; Analisis Data
+        </h2>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Left: Interactive Kisi-Kisi Instrumen (Tabel 3) + Validitas -->
+          <div data-anim="slide-left" data-delay="2" class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm font-extrabold text-brand-dark">Kisi-Kisi Skala Agresi (Likert 4 Poin: SS, S, TS, STS)</h3>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-mint text-brand-emerald">Adaptasi Buss &amp; Perry</span>
+              </div>
+
+              <!-- Dimension Tabs -->
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <button onclick="switchKisi(0)" class="kisi-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-emerald text-white" data-kisi="0">Fisik</button>
+                <button onclick="switchKisi(1)" class="kisi-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface text-slate-600" data-kisi="1">Verbal</button>
+                <button onclick="switchKisi(2)" class="kisi-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface text-slate-600" data-kisi="2">Kemarahan</button>
+                <button onclick="switchKisi(3)" class="kisi-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface text-slate-600" data-kisi="3">Permusuhan</button>
+              </div>
+
+              <div id="kisi-content" class="space-y-2 text-xs"></div>
+            </div>
+
+            <!-- Validitas & Reliabilitas -->
+            <div class="p-4 rounded-2xl bg-brand-surface border border-brand-emerald/15 text-xs space-y-1.5">
+              <h3 class="font-extrabold text-brand-dark uppercase tracking-wider text-[11px]">Validitas &amp; Reliabilitas (Uji Coba n = 30 Murid Luar Sampel)</h3>
+              <p class="text-slate-700"><strong>1. Validitas Isi:</strong> <em>Expert Judgment</em> dosen ahli bidang PAI &amp; Psikologi.</p>
+              <p class="text-slate-700"><strong>2. Validitas Konstruk:</strong> Product Moment Pearson (valid jika r<sub>hitung</sub> &gt; r<sub>tabel</sub>, α = 0,05).</p>
+              <p class="text-slate-700"><strong>3. Reliabilitas:</strong> Koefisien <em>Cronbach’s Alpha</em> (andal jika α ≥ 0,70).</p>
+            </div>
+          </div>
+
+          <!-- Right: Analisis Data + Norma Kategorisasi (Tabel 4) -->
+          <div data-anim="slide-right" data-delay="3" class="lg:col-span-6 space-y-4">
+            <!-- Tabel 4 Norma Kategorisasi -->
+            <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+              <div class="px-4 py-2.5 bg-brand-dark text-white text-xs font-extrabold">
+                Tabel 4: Norma Kategorisasi Skor Perilaku Agresif (Statistik Deskriptif)
+              </div>
+              <table class="w-full text-left text-xs border-collapse">
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-mono font-bold text-rose-700 whitespace-nowrap">X ≥ μ + 1.0σ</td>
+                    <td class="py-2.5 px-2 font-extrabold text-rose-700">Tinggi</td>
+                    <td class="py-2.5 px-3 text-slate-600">Agresi fisik &amp; verbal sangat intens, emosi labil, mudah terprovokasi.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-mono font-bold text-amber-700 whitespace-nowrap">μ−1.0σ ≤ X &lt; μ+1.0σ</td>
+                    <td class="py-2.5 px-2 font-extrabold text-amber-700">Sedang</td>
+                    <td class="py-2.5 px-3 text-slate-600">Agresivitas muncul situasional saat terpicu provokasi geng motor.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-mono font-bold text-brand-emerald whitespace-nowrap">X &lt; μ − 1.0σ</td>
+                    <td class="py-2.5 px-2 font-extrabold text-brand-emerald">Rendah</td>
+                    <td class="py-2.5 px-3 text-slate-600">Kendali diri baik, menolak kekerasan, regulasi emosi matang.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 3 Tahap Uji Inferensial -->
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-brand-mint border border-brand-emerald/20">
+                <p class="font-extrabold text-brand-dark mb-1">Uji Prasyarat</p>
+                <p class="text-slate-700 leading-relaxed">Normalitas <strong>Shapiro-Wilk</strong> &amp; Homogenitas <strong>Levene’s Test</strong> (p &gt; 0,05).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-brand-mint border border-brand-emerald/20">
+                <p class="font-extrabold text-brand-dark mb-1">Uji Hipotesis</p>
+                <p class="text-slate-700 leading-relaxed"><strong>Paired</strong> &amp; <strong>Independent t-test</strong> (atau Wilcoxon &amp; Mann-Whitney U).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-brand-emerald text-white shadow-md">
+                <p class="font-extrabold text-brand-limeLight mb-1">Uji Efektivitas</p>
+                <p class="text-emerald-50 leading-relaxed"><strong>N-Gain (Hake)</strong> &amp; Effect Size <strong>Cohen’s d</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 13: PENUTUP (TERIMA KASIH) & AKSES DAFTAR PUSTAKA
+         ===================================================================== -->
+    <section class="slide" data-slide="12" data-title="Terima Kasih & Daftar Pustaka">
+      <div class="diamond-ornament bottom-0 left-0 right-0 h-3 bg-gradient-to-r from-brand-dark via-brand-emerald to-brand-lime"></div>
+
+      <!-- Right Geometric Diamond Visual (Inspired by uploaded image Thank You slide) -->
+      <div class="diamond-ornament hidden lg:block -right-24 top-1/2 -translate-y-1/2 w-[440px] h-[440px]">
+        <div class="absolute inset-0 rotate-45 rounded-3xl border-2 border-brand-lime/40 bg-brand-mint/40 animate-diamond-float"></div>
+        <div class="absolute inset-10 rotate-45 rounded-3xl bg-gradient-to-br from-brand-emerald to-brand-dark shadow-2xl flex items-center justify-center">
+          <div class="-rotate-45 text-center px-6">
+            <p class="font-arabic text-3xl text-brand-limeLight mb-2">وَالسَّلَامُ عَلَيْكُمْ</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-100">Mohon Arahan &amp; Masukan Dewan Penguji</p>
+          </div>
+        </div>
+        <div class="absolute top-12 -left-4 w-12 h-12 rotate-45 rounded-lg bg-brand-lime shadow-md"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-12 lg:px-16 my-auto py-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div data-anim="slide-left" data-delay="1" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint text-brand-emerald text-xs font-extrabold uppercase tracking-wider">
+            <span class="w-2 h-2 rotate-45 bg-brand-lime"></span>
+            Akhir Presentasi • Sesi Diskusi &amp; Tanya Jawab
+          </div>
+
+          <h2 data-anim data-delay="2" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark tracking-tight">
+            Terima Kasih
+          </h2>
+
+          <p data-anim data-delay="3" class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+            Atas perhatian, bimbingan, serta masukan konstruktif dari Bapak/Ibu Dosen Pembimbing dan Dewan Penguji Seminar Proposal Skripsi.
+          </p>
+
+          <!-- Reference-inspired Stacked Emerald Info Pills -->
+          <div data-anim="pop" data-delay="4" class="space-y-2.5 max-w-md pt-2">
+            <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-dark text-white text-xs sm:text-sm font-bold shadow-sm">
+              <span class="w-6 h-6 rotate-45 rounded-md bg-brand-lime text-brand-dark flex items-center justify-center shrink-0"><span class="-rotate-45 text-[10px] font-black">ID</span></span>
+              <span>Muhammad Azmi Huzaimi • NPM 23110251</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-emerald text-white text-xs sm:text-sm font-bold shadow-sm">
+              <span class="w-6 h-6 rotate-45 rounded-md bg-white text-brand-emerald flex items-center justify-center shrink-0"><span class="-rotate-45 text-[10px] font-black">PT</span></span>
+              <span>Prodi PAI • Fakultas Tarbiyah • UI KH. Ruhiat Cipasung</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-mint border border-brand-emerald/20 text-brand-dark text-xs sm:text-sm font-bold">
+              <span class="w-6 h-6 rotate-45 rounded-md bg-brand-emerald text-white flex items-center justify-center shrink-0"><span class="-rotate-45 text-[10px] font-black">LK</span></span>
+              <span>Lokus: SMK As-Shofa Padakembang, Tasikmalaya</span>
+            </div>
+          </div>
+
+          <div data-anim data-delay="5" class="pt-3 flex flex-wrap gap-3">
+            <button onclick="openBibModal()" class="px-5 py-3 rounded-xl bg-brand-lime hover:bg-brand-limeLight text-brand-dark font-extrabold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+              Buka Daftar Pustaka Lengkap (21 Referensi)
+            </button>
+            <button onclick="goToSlide(0)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:border-brand-emerald text-brand-dark font-bold text-xs sm:text-sm transition-all active:scale-95">
+              Kembali ke Sampul
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING APPLE-STYLE NAVIGATION DOCK
+       ===================================================================== -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 apple-glass rounded-2xl px-3 py-2 flex items-center gap-1.5 sm:gap-2.5 max-w-[95vw]">
+    <button onclick="prevSlide()" title="Slide Sebelumnya (←)" class="p-2.5 rounded-xl hover:bg-brand-mint text-brand-dark transition-colors active:scale-90">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <button onclick="toggleOverview()" title="Peta Slide (G)" class="px-3 py-1.5 rounded-xl hover:bg-brand-mint transition-colors flex items-center gap-2">
+      <span id="slide-counter" class="text-xs font-extrabold text-brand-dark tabular-nums">01 / 13</span>
+      <span id="slide-title-pill" class="hidden sm:inline text-xs font-semibold text-brand-emerald max-w-[170px] truncate">Sampul Proposal</span>
+    </button>
+
+    <button onclick="nextSlide()" title="Slide Berikutnya (→)" class="p-2.5 rounded-xl hover:bg-brand-mint text-brand-dark transition-colors active:scale-90">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+
+    <!-- Timer Pill for Sempro -->
+    <button onclick="toggleTimer()" id="timer-btn" title="Klik untuk Mulai/Jeda Timer Presentasi" class="px-2.5 py-1.5 rounded-xl hover:bg-brand-mint text-xs font-bold text-slate-600 tabular-nums flex items-center gap-1.5">
+      <span id="timer-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+      <span id="timer-display">00:00</span>
+    </button>
+
+    <button onclick="openBibModal()" title="Daftar Pustaka" class="p-2 rounded-xl hover:bg-brand-mint text-brand-emerald transition-colors" aria-label="Daftar Pustaka">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+    </button>
+
+    <button onclick="toggleFullscreen()" title="Layar Penuh (F)" class="p-2 rounded-xl hover:bg-brand-mint text-brand-dark transition-colors" aria-label="Fullscreen">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       INTERACTIVE ARABIC WORD-BY-WORD EXPLANATION MODAL (APPLE GLASS POPUP)
+       ===================================================================== -->
+  <div id="arabic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/45 backdrop-blur-sm" onclick="if(event.target===this) closeArabicModal()">
+    <div class="apple-modal-card w-full max-w-lg rounded-3xl bg-white border border-brand-emerald/20 shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-brand-dark to-brand-emerald text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rotate-45 bg-brand-lime inline-block"></span>
+          <span id="modal-source-label" class="text-xs font-extrabold uppercase tracking-wider text-brand-limeLight">Bedah Kata Hadis</span>
+        </div>
+        <button onclick="closeArabicModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-4">
+        <div class="text-center py-4 px-4 rounded-2xl bg-brand-mint/70 border border-brand-emerald/15">
+          <p id="modal-arabic-word" class="font-arabic text-5xl text-brand-dark leading-relaxed"></p>
+          <p id="modal-translit" class="text-sm font-bold text-brand-emerald mt-2"></p>
+          <span id="modal-pos" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white border border-brand-emerald/20 text-[11px] font-bold text-slate-600"></span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-brand-surface border border-slate-200/80">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald mb-1">Arti Harfiah / Leksikal</p>
+            <p id="modal-meaning" class="text-base font-extrabold text-brand-dark"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald mb-1">Penjelasan &amp; Konteks Ma’rifatunafs</p>
+            <p id="modal-explanation" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Prev/Next Word Controls -->
+      <div class="px-6 py-3.5 bg-brand-surface border-t border-slate-200/80 flex items-center justify-between">
+        <button onclick="stepArabicWord(-1)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-emerald text-xs font-bold text-brand-dark transition-all">
+          ← Kata Sebelumnya
+        </button>
+        <span id="modal-word-index" class="text-xs font-bold text-slate-500 tabular-nums">1 / 10</span>
+        <button onclick="stepArabicWord(1)" class="px-3.5 py-2 rounded-xl bg-brand-emerald hover:bg-brand-dark text-xs font-bold text-white transition-all">
+          Kata Berikutnya →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE OVERVIEW MODAL (MISSION CONTROL STYLE)
+       ===================================================================== -->
+  <div id="overview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-brand-dark/55 backdrop-blur-md" onclick="if(event.target===this) toggleOverview()">
+    <div class="apple-modal-card w-full max-w-5xl max-h-[85vh] rounded-3xl bg-white shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-brand-dark text-white flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider">Peta Slide Seminar Proposal (13 Slide)</h3>
+        <button onclick="toggleOverview()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Tutup (Esc)</button>
+      </div>
+      <div id="overview-grid" class="p-6 grid sm:grid-cols-2 md:grid-cols-3 gap-3.5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DAFTAR PUSTAKA MODAL (COMPLETE 21 REFERENCES)
+       ===================================================================== -->
+  <div id="bib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-brand-dark/55 backdrop-blur-md" onclick="if(event.target===this) closeBibModal()">
+    <div class="apple-modal-card w-full max-w-3xl max-h-[85vh] rounded-3xl bg-white shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-gradient-to-r from-brand-dark to-brand-emerald text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider">Daftar Pustaka Proposal Skripsi</h3>
+          <p class="text-[11px] text-emerald-100">21 Referensi Ilmiah, Kitab Hadis, &amp; Data Resmi Lapangan</p>
+        </div>
+        <button onclick="closeBibModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Tutup</button>
+      </div>
+      <div id="bib-list" class="p-6 space-y-2.5 overflow-y-auto text-xs text-slate-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DATA, INTERACTIVE ARABIC ENGINE, MOTION & NAVIGATION
+       ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. COMPLETE WORD-BY-WORD ARABIC LEXICON FOR ALL HADITHS & MAXIM IN PROPOSAL
+       ----------------------------------------------------------------------- */
+    const ARABIC_TEXTS = {
+      hadith1: {
+        source: "HR. Al-Bukhari • Hadis Pengendalian Amarah",
+        words: [
+          { w: "عَنْ", tr: "'An", pos: "Harf Jar (Preposisi)", m: "Dari", exp: "Huruf jar yang digunakan dalam sanad hadis untuk menunjukkan sumber periwayatan dari sahabat Nabi Saw." },
+          { w: "أَبِي", tr: "Abī", pos: "Isim (Kunyah)", m: "Abu (Bapak)", exp: "Bagian dari nama panggilan kehormatan (kunyah) sahabat mulia periwayat hadis terbanyak." },
+          { w: "هُرَيْرَةَ", tr: "Hurairata", pos: "Isim 'Alam", m: "Hurairah", exp: "Sahabat Nabi Saw. bernama asli Abdurrahman bin Shakhr ad-Dausi, dijuluki Abu Hurairah karena kecintaannya pada anak kucing." },
+          { w: "رَضِيَ", tr: "Radhiya", pos: "Fi'il Madhi (Doa)", m: "Semoga meridhai", exp: "Ungkapan doa penghormatan (taradhi) bagi para sahabat Rasulullah Saw." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Lafzhul Jalalah", m: "Allah", exp: "Subjek (fa'il) dari doa keridhaan bagi sahabat Abu Hurairah." },
+          { w: "عَنْهُ", tr: "'Anhu", pos: "Jar wa Majrur", m: "Kepadanya", exp: "Kata ganti (dhamir) yang merujuk kepada Abu Hurairah r.a." },
+          { w: "أَنَّ", tr: "Anna", pos: "Harf Taukid", m: "Bahwasanya", exp: "Huruf penegas untuk mengawali isi laporan sabda Rasulullah Saw." },
+          { w: "رَسُولَ", tr: "Rasūla", pos: "Isim Anna", m: "Utusan (Rasul)", exp: "Menunjukkan kedudukan Nabi Muhammad Saw. sebagai pembawa risalah wahyu." },
+          { w: "اللَّهِ", tr: "Allāhi", pos: "Mudhaf Ilaih", m: "Allah", exp: "Disandarkan kepada kata Rasul, menegaskan otoritas teologis pesan pendidikan akhlak ini." },
+          { w: "صَلَّى", tr: "Shallā", pos: "Fi'il Madhi (Doa)", m: "Semoga melimpahkan rahmat", exp: "Bagian dari lafaz shalawat kepada Nabi Muhammad Saw." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Fa'il", m: "Allah", exp: "Allah sebagai sumber rahmat dan kesejahteraan bagi Nabi Saw." },
+          { w: "عَلَيْهِ", tr: "'Alaihi", pos: "Jar wa Majrur", m: "Atas beliau", exp: "Merujuk kepada Nabi Muhammad Saw." },
+          { w: "وَسَلَّمَ", tr: "Wa Sallama", pos: "'Athaf + Fi'il Madhi", m: "Dan keselamatan", exp: "Doa keselamatan yang melengkapi shalawat kepada Rasulullah Saw." },
+          { w: "قَالَ:", tr: "Qāla", pos: "Fi'il Madhi", m: "Telah bersabda", exp: "Menandai dimulainya matan (isi pokok) hadis Nabi Saw." },
+          { w: "لَيْسَ", tr: "Laisa", pos: "Fi'il Naqish (Nafi)", m: "Bukanlah", exp: "Kata peniadaan tegas yang langsung meluruskan paradigma keliru masyarakat (termasuk geng motor) tentang arti 'kuat'." },
+          { w: "الشَّدِيدُ", tr: "Asy-Syadīdu", pos: "Isim Laisa (Sifat)", m: "Orang yang kuat", exp: "Bermakna kuat, perkasa, dan tangguh. Nabi mendekonstruksi makna kekuatan dari fisik ke spiritual." },
+          { w: "بِالصُّرَعَةِ،", tr: "Bish-Shura'ati", pos: "Jar wa Majrur", m: "Dengan (menang) bergulat", exp: "Ash-Shura'ah berarti orang yang sering membanting lawan dalam perkelahian fisik. Kekerasan fisik bukan ukuran kejantanan sejati." },
+          { w: "إِنَّمَا", tr: "Innamā", pos: "Adat Hashr (Pembatasan)", m: "Sesungguhnya hanyalah", exp: "Kata pembatas (qashr) yang menegaskan definisi sejati kekuatan personal seorang muslim." },
+          { w: "الشَّدِيدُ", tr: "Asy-Syadīdu", pos: "Mubtada'", m: "Orang yang benar-benar kuat", exp: "Pengulangan kata 'kuat' untuk memberikan standar baru berbasis kontrol diri (self-control)." },
+          { w: "الَّذِي", tr: "Alladzī", pos: "Isim Maushul", m: "Orang yang", exp: "Kata sambung yang menunjuk pada karakteristik pribadi muslim yang matang emosinya." },
+          { w: "يَمْلِكُ", tr: "Yamliku", pos: "Fi'il Mudhari'", m: "Mampu menguasai / mengendalikan", exp: "Berasal dari akar kata mulk (kepemilikan/kendali). Dalam psikologi, ini adalah inti regulasi emosi dan kontrol diri." },
+          { w: "نَفْسَهُ", tr: "Nafsahu", pos: "Maf'ul Bih (Objek)", m: "Dirinya / hawa nafsunya", exp: "Merujuk pada struktur jiwa (nafs) dalam konsep Ma'rifatunafs Al-Ghazali yang harus ditundukkan dari nafsu ammarah." },
+          { w: "عِنْدَ", tr: "'Inda", pos: "Zharaf Zaman", m: "Ketika / pada saat", exp: "Menunjukkan momentum kritis terjadinya stimulus provokasi atau konflik." },
+          { w: "الْغَضَبِ", tr: "Al-Ghadhabi", pos: "Mudhaf Ilaih", m: "Marah / luapan amarah", exp: "Gejolak emosi (anger) yang dalam teori Buss & Perry menjadi jembatan menuju agresi fisik dan verbal." }
+        ]
+      },
+
+      adagium: {
+        source: "Kaidah Tasawuf Imam Al-Ghazali (Kimiyatus Sa'adah)",
+        words: [
+          { w: "مَنْ", tr: "Man", pos: "Isim Syarth", m: "Barangsiapa", exp: "Kata syarat yang bersifat universal bagi setiap manusia, termasuk peserta didik." },
+          { w: "عَرَفَ", tr: "'Arafa", pos: "Fi'il Madhi", m: "Mengenal secara mendalam", exp: "Akar kata 'ma'rifah', bukan sekadar tahu kognitif, melainkan kesadaran batiniah yang reflektif." },
+          { w: "نَفْسَهُ", tr: "Nafsahu", pos: "Maf'ul Bih", m: "Dirinya / hakikat jiwanya", exp: "Memahami asal kejadian, kelemahan, serta anatomi nafsu ammarah, lawwamah, dan muthma'innah." },
+          { w: "فَقَدْ", tr: "Faqad", pos: "Fa' Jawab + Tahqiq", m: "Maka sungguh", exp: "Penegasan kepastian hasil spiritual dari proses pengenalan diri." },
+          { w: "عَرَفَ", tr: "'Arafa", pos: "Fi'il Madhi", m: "Ia telah mengenal", exp: "Pengenalan batin yang melahirkan ketundukan moral dan akhlak mulia." },
+          { w: "رَبَّهُ", tr: "Rabbahu", pos: "Maf'ul Bih", m: "Tuhannya", exp: "Mengenal Allah sebagai Pendidik dan Penguasa alam, yang membentengi remaja dari perilaku destruktif." }
+        ]
+      },
+
+      hadith2: {
+        source: "HR. At-Tirmidzi • Hadis Muhasabah & Pengendalian Nafsu",
+        words: [
+          { w: "عَنْ", tr: "'An", pos: "Harf Jar", m: "Dari", exp: "Preposisi sanad yang menghubungkan periwayatan hadis kepada sahabat." },
+          { w: "شَدَّادِ", tr: "Syaddādi", pos: "Isim 'Alam", m: "Syaddad", exp: "Sahabat Nabi Saw. yang dikenal sangat bijaksana, alim, dan ahli ibadah." },
+          { w: "بْنِ", tr: "Ibni", pos: "Nasab", m: "Putra dari", exp: "Penghubung nasab dalam tradisi penamaan Arab." },
+          { w: "أَوْسٍ", tr: "Ausin", pos: "Isim 'Alam", m: "Aus", exp: "Nama ayah dari sahabat Syaddad bin Aus r.a." },
+          { w: "رَضِيَ", tr: "Radhiya", pos: "Fi'il Madhi", m: "Semoga meridhai", exp: "Doa keridhaan untuk sahabat periwayat hadis." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Fa'il", m: "Allah", exp: "Lafzhul Jalalah sebagai pemberi ridha." },
+          { w: "عَنْهُ،", tr: "'Anhu", pos: "Jar wa Majrur", m: "Kepadanya", exp: "Merujuk kepada Syaddad bin Aus r.a." },
+          { w: "عَنِ", tr: "'Ani", pos: "Harf Jar", m: "Dari", exp: "Menyambungkan periwayatan langsung kepada Nabi Saw." },
+          { w: "النَّبِيِّ", tr: "An-Nabiyyi", pos: "Isim Majrur", m: "Nabi (Muhammad)", exp: "Menunjuk kepada Rasulullah Saw. sebagai teladan pendidikan akhlak." },
+          { w: "صَلَّى", tr: "Shallā", pos: "Fi'il Madhi", m: "Semoga melimpahkan rahmat", exp: "Ungkapan shalawat kepada Nabi Saw." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Fa'il", m: "Allah", exp: "Allah sebagai sumber rahmat." },
+          { w: "عَلَيْهِ", tr: "'Alaihi", pos: "Jar wa Majrur", m: "Atas beliau", exp: "Merujuk kepada Nabi Muhammad Saw." },
+          { w: "وَسَلَّمَ", tr: "Wa Sallama", pos: "'Athaf + Fi'il", m: "Dan keselamatan", exp: "Doa kesejahteraan bagi Rasulullah Saw." },
+          { w: "قَالَ:", tr: "Qāla", pos: "Fi'il Madhi", m: "Telah bersabda", exp: "Pembuka matan hadis tentang kecerdasan spiritual." },
+          { w: "الْكَيِّسُ", tr: "Al-Kayyisu", pos: "Mubtada'", m: "Orang yang cerdas / bijak", exp: "Bukan sekadar cerdas intelektual (IQ), melainkan cerdas emosional dan spiritual dalam menata diri." },
+          { w: "مَنْ", tr: "Man", pos: "Isim Maushul", m: "Orang yang", exp: "Menjelaskan kriteria utama manusia cerdas menurut Islam." },
+          { w: "دَانَ", tr: "Dāna", pos: "Fi'il Madhi", m: "Mengoreksi / menundukkan", exp: "Makna dasarnya 'menghisab, menundukkan, dan mengendalikan'. Inilah landasan tahap Muhasabah harian dalam modul PAI." },
+          { w: "نَفْسَهُ", tr: "Nafsahu", pos: "Maf'ul Bih", m: "Dirinya / jiwanya", exp: "Objek evaluasi diri agar dorongan nafsu tidak liar menjadi tindakan agresif." },
+          { w: "وَعَمِلَ", tr: "Wa 'Amila", pos: "'Athaf + Fi'il", m: "Dan beramal nyata", exp: "Menunjukkan bahwa Ma'rifatunafs harus terwujud dalam aksi moral (Tahap Tazkiyah wa Ta'amul)." },
+          { w: "لِمَا", tr: "Limā", pos: "Jar + Maushul", m: "Untuk apa yang", exp: "Menunjukkan orientasi tujuan hidup jangka panjang." },
+          { w: "بَعْدَ", tr: "Ba'da", pos: "Zharaf Zaman", m: "Setelah", exp: "Menumbuhkan kesadaran konsekuensi setiap perbuatan." },
+          { w: "الْمَوْتِ،", tr: "Al-Mauti", pos: "Mudhaf Ilaih", m: "Kematian", exp: "Kesadaran akhirat menjadi rem moral terkuat terhadap kenakalan dan kekerasan jalanan." },
+          { w: "وَالْعَاجِزُ", tr: "Wal-'Ājizu", pos: "Mubtada'", m: "Sedangkan orang yang lemah", exp: "Kontras dari al-Kayyis; orang yang gagal mengendalikan impuls emosinya." },
+          { w: "مَنْ", tr: "Man", pos: "Isim Maushul", m: "Orang yang", exp: "Menjelaskan ciri pribadi yang lemah kontrol dirinya." },
+          { w: "أَتْبَعَ", tr: "Atba'a", pos: "Fi'il Madhi", m: "Memperturutkan / mengikuti", exp: "Membiarkan diri disetir oleh impuls sesaat dan tekanan konformitas negatif." },
+          { w: "نَفْسَهُ", tr: "Nafsahu", pos: "Maf'ul Bih 1", m: "Dirinya", exp: "Jiwa yang kehilangan kendali akal sehat dan fitrah rabbaniyyah." },
+          { w: "هَوَاهَا", tr: "Hawāhā", pos: "Maf'ul Bih 2", m: "Hawa nafsunya", exp: "Dorongan emosi destruktif, ego kelompok, dan keinginan melampiaskan kemarahan." },
+          { w: "وَتَمَنَّى", tr: "Wa Tamannā", pos: "'Athaf + Fi'il", m: "Lalu berangan-angan kosong", exp: "Mengharap kebaikan tanpa melakukan riyadhah atau perbaikan akhlak nyata." },
+          { w: "عَلَى", tr: "'Alā", pos: "Harf Jar", m: "Kepada / atas", exp: "Preposisi yang menyambungkan angan-angan kosong tanpa ikhtiar." },
+          { w: "اللَّهِ", tr: "Allāhi", pos: "Isim Majrur", m: "Allah", exp: "Penegasan bahwa ampunan dan kebahagiaan butuh kesungguhan tazkiyatun nafs, bukan angan-angan." }
+        ]
+      },
+
+      hadith3: {
+        source: "HR. Al-Bukhari • Wasiat Singkat Larangan Marah",
+        words: [
+          { w: "عَنْ", tr: "'An", pos: "Harf Jar", m: "Dari", exp: "Preposisi sanad periwayatan hadis." },
+          { w: "أَبِي", tr: "Abī", pos: "Isim (Kunyah)", m: "Abu", exp: "Bagian kunyah sahabat Abu Hurairah r.a." },
+          { w: "هُرَيْرَةَ", tr: "Hurairata", pos: "Isim 'Alam", m: "Hurairah", exp: "Sahabat mulia periwayat hadis ini." },
+          { w: "رَضِيَ", tr: "Radhiya", pos: "Fi'il Madhi", m: "Semoga meridhai", exp: "Doa keridhaan bagi sahabat." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Fa'il", m: "Allah", exp: "Lafzhul Jalalah." },
+          { w: "عَنْهُ،", tr: "'Anhu", pos: "Jar wa Majrur", m: "Kepadanya", exp: "Merujuk pada Abu Hurairah r.a." },
+          { w: "أَنَّ", tr: "Anna", pos: "Harf Taukid", m: "Bahwasanya", exp: "Penegas kisah dialog pedagogis Nabi Saw." },
+          { w: "رَجُلًا", tr: "Rajulan", pos: "Isim Anna", m: "Seorang laki-laki", exp: "Sahabat (menurut sebagian riwayat: Jariyah bin Qudamah) yang meminta nasihat hidup singkat namun mendalam." },
+          { w: "قَالَ", tr: "Qāla", pos: "Fi'il Madhi", m: "Berkata", exp: "Menandai dialog langsung dengan Rasulullah Saw." },
+          { w: "لِلنَّبِيِّ", tr: "Lin-Nabiyyi", pos: "Jar wa Majrur", m: "Kepada Nabi", exp: "Menunjukkan sikap murid yang mencari bimbingan spiritual kepada pendidik agung." },
+          { w: "صَلَّى", tr: "Shallā", pos: "Fi'il Madhi", m: "Semoga melimpahkan rahmat", exp: "Lafaz shalawat." },
+          { w: "اللَّهُ", tr: "Allāhu", pos: "Fa'il", m: "Allah", exp: "Lafzhul Jalalah." },
+          { w: "عَلَيْهِ", tr: "'Alaihi", pos: "Jar wa Majrur", m: "Atas beliau", exp: "Merujuk kepada Nabi Saw." },
+          { w: "وَسَلَّمَ:", tr: "Wa Sallama", pos: "'Athaf + Fi'il", m: "Dan keselamatan", exp: "Pelengkap shalawat." },
+          { w: "أَوْصِنِي،", tr: "Aushinī", pos: "Fi'il Amr (Permohonan)", m: "Berilah aku wasiat", exp: "Permintaan nasihat kunci yang padat makna dan mudah diamalkan sepanjang hidup." },
+          { w: "قَالَ:", tr: "Qāla", pos: "Fi'il Madhi", m: "Nabi bersabda", exp: "Jawaban terapeutik sekaligus preventif dari Rasulullah Saw." },
+          { w: "لَا", tr: "Lā", pos: "Harf Nahyi (Larangan)", m: "Janganlah", exp: "Larangan tegas terhadap pelampiasan amarah yang merusak diri dan orang lain." },
+          { w: "تَغْضَبْ،", tr: "Taghdhab", pos: "Fi'il Mudhari' Majzum", m: "Engkau marah", exp: "Menurut ulama syarah hadis, maknanya adalah 'jangan menuruti dorongan amarah dan jauhilah pemicunya'—esensi regulasi emosi." },
+          { w: "فَرَدَّدَ", tr: "Faraddada", pos: "Fa' + Fi'il Madhi", m: "Maka ia mengulangi", exp: "Lelaki tersebut meminta tambahan wasiat lain, mengira akan ada nasihat yang lebih panjang." },
+          { w: "مِرَارًا،", tr: "Mirāran", pos: "Zharaf / Hal", m: "Berulang kali", exp: "Menunjukkan kesungguhan penanya sekaligus betapa krusialnya persoalan amarah bagi manusia." },
+          { w: "قَالَ:", tr: "Qāla", pos: "Fi'il Madhi", m: "Nabi tetap bersabda", exp: "Konsistensi jawaban Nabi menegaskan bahwa pengendalian amarah adalah induk pencegahan segala agresi." },
+          { w: "لَا", tr: "Lā", pos: "Harf Nahyi", m: "Janganlah", exp: "Pengulangan larangan sebagai penekanan psikologis (reinforcement)." },
+          { w: "تَغْضَبْ", tr: "Taghdhab", pos: "Fi'il Mudhari' Majzum", m: "Engkau marah", exp: "Menahan amarah mencegah eskalasi menuju agresi fisik, verbal, maupun permusuhan (Buss & Perry)." }
+        ]
+      }
+    };
+
+    /* -----------------------------------------------------------------------
+       2. LITERATURE REVIEW DATA (8 STUDIES FROM PROPOSAL)
+       ----------------------------------------------------------------------- */
+    const LITERATURE_DATA = [
+      { no: 1, author: "Priyadi et al. (2024)", type: "kuantitatif", design: "Kuantitatif Korelasional", finding: "Regulasi emosi berkorelasi negatif signifikan dengan agresivitas remaja geng motor di Karawang.", contrib: "Dasar variabel terikat & indikator psikologis agresi." },
+      { no: 2, author: "Pratiwi (2025)", type: "kualitatif", design: "Kualitatif Deskriptif", finding: "Agresivitas geng motor Tasikmalaya dipicu krisis identitas & rendahnya kepatuhan norma.", contrib: "Rujukan sosiologis riil lokus Tasikmalaya." },
+      { no: 3, author: "Rusydi (2025)", type: "kualitatif", design: "Kualitatif Kepustakaan", finding: "Ma'rifatun nafs dalam Kimiya' al-Sa'adah menjadi fondasi akhlak melalui riyadhah jiwa.", contrib: "Rujukan materi tasawuf Al-Ghazali." },
+      { no: 4, author: "Rusydi (2024)", type: "kualitatif", design: "Kualitatif Hermeneutik", finding: "Pengenalan diri menjadi gerbang epistemologis internalisasi budi pekerti (takhalli & tahalli).", contrib: "Dasar epistemologis integrasi tasawuf PAI." },
+      { no: 5, author: "Fauzi et al. (2020)", type: "kualitatif", design: "Kualitatif Deskriptif", finding: "Kesadaran diri (al-ma'rifatun nafs) membentengi peserta didik dari dorongan nafsu destruktif.", contrib: "Dasar sintaks pengenalan diri peserta didik." },
+      { no: 6, author: "Rachmayanti & Nuryanti (2024)", type: "kualitatif", design: "Kualitatif Fenomenologi", finding: "Intervensi kontrol emosi terpadu di sekolah efektif menekan resistensi kekerasan remaja klitih.", contrib: "Urgensi intervensi pedagogis terstruktur." },
+      { no: 7, author: "Aisah & Usman (2023)", type: "kualitatif", design: "Kualitatif Deskriptif", finding: "Guru PAI memerlukan diversifikasi metode yang menyentuh ranah batiniah & afektif murid.", contrib: "Justifikasi rekonstruksi pembelajaran PAI." },
+      { no: 8, author: "Nainggolan (2020)", type: "kuantitatif", design: "Kuantitatif Survei", finding: "Konformitas kelompok sebaya & deindividuasi memicu intensitas aksi penyerangan geng motor.", contrib: "Landasan psikologi kelompok & deindividuasi." }
+    ];
+
+    /* -----------------------------------------------------------------------
+       3. KISI-KISI INSTRUMEN (TABEL 3 FROM PROPOSAL)
+       ----------------------------------------------------------------------- */
+    const KISI_DATA = [
+      {
+        title: "Agresi Fisik (Physical Aggression)",
+        items: [
+          { text: "Kontak fisik menyerang orang lain", sifat: "Favorable" },
+          { text: "Membawa senjata saat berkendara", sifat: "Favorable" },
+          { text: "Merusak fasilitas fisik sekolah", sifat: "Favorable" },
+          { text: "Menahan diri dari membalas pukulan", sifat: "Unfavorable" }
+        ]
+      },
+      {
+        title: "Agresi Verbal (Verbal Aggression)",
+        items: [
+          { text: "Melontarkan makian atau kata kotor", sifat: "Favorable" },
+          { text: "Mengintimidasi murid lain", sifat: "Favorable" },
+          { text: "Membantah guru dengan membentak", sifat: "Favorable" },
+          { text: "Berbicara santun saat berselisih", sifat: "Unfavorable" }
+        ]
+      },
+      {
+        title: "Kemarahan (Anger)",
+        items: [
+          { text: "Cepat naik darah ketika disalip motor", sifat: "Favorable" },
+          { text: "Emosi meledak akibat perkara sepele", sifat: "Favorable" },
+          { text: "Sulit tenang saat diremehkan", sifat: "Favorable" },
+          { text: "Beristigfar dan tenang saat emosi", sifat: "Unfavorable" }
+        ]
+      },
+      {
+        title: "Permusuhan (Hostility)",
+        items: [
+          { text: "Curiga orang lain berniat mencelakai", sifat: "Favorable" },
+          { text: "Menaruh dendam pada kelompok lawan", sifat: "Favorable" },
+          { text: "Memandang tawuran sebagai hal wajar", sifat: "Favorable" },
+          { text: "Berprasangka baik terhadap sesama", sifat: "Unfavorable" }
+        ]
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       4. COMPLETE BIBLIOGRAPHY (21 ENTRIES FROM PROPOSAL)
+       ----------------------------------------------------------------------- */
+    const BIBLIOGRAPHY = [
+      'Aisah, Siti, dan Fadly Usman. "Peran Guru Pendidikan Agama Islam Dalam Menanggulangi Perilaku Menyimpang Pada Peserta Didik." Chalim Journal of Teaching and Learning 3, no. 1 (2023): 1–10.',
+      'Al-Bukhari, Muhammad bin Isma’il. Shahih al-Bukhari. Juz 8. Kairo: Dar as-Sya’b, 1987.',
+      'Al-Ghazali, Abu Hamid Muhammad. Kimiyatus Sa\'adah: Kimia Kebahagiaan. Terj. D. S. Febrianto. Yogyakarta: Forum, 2020.',
+      'At-Tirmidzi, Muhammad bin ‘Isa. Sunan at-Tirmidzi. Juz 4. Kairo: Mustafa al-Babi al-Halabi, 1975.',
+      'Buss, Arnold H., dan Mark Perry. "The Aggression Questionnaire." Journal of Personality and Social Psychology 63, no. 3 (1992): 452–459.',
+      'Cohen, Jacob. Statistical Power Analysis for the Behavioral Sciences. Edisi ke-2. Hillsdale, NJ: Lawrence Erlbaum Associates, 1988.',
+      'Fauzi, Achmad, Andewi Suhartini, dan Nurwadjah Ahmad. "Pendidikan Sebagai Upaya Pengembangan Kesadaran Diri (Al-Ma\'rifatun Nafs)." At-Tajdid 4, no. 1 (2020): 21–37.',
+      'Hake, Richard R. "Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses." American Journal of Physics 66, no. 1 (1998): 64–74.',
+      'Kepolisian Resor Tasikmalaya Kota. Rilis Pengungkapan Tindak Pidana Kekerasan Jalanan dan Perlindungan Anak di Wilayah Cibeureum. Tasikmalaya: Satreskrim Polres Tasikmalaya Kota, September 2024.',
+      'Komisi Perlindungan Anak Daerah Kabupaten Tasikmalaya. Rekapitulasi Data Pengawasan dan Penanganan Kasus Kekerasan Anak dan Remaja Tahun 2024–2025. Tasikmalaya: KPAID, 2025.',
+      'Komisi Perlindungan Anak Indonesia. Laporan Tahunan Pengawasan Klaster Perlindungan Khusus Anak dan Kekerasan di Satuan Pendidikan Tahun 2024. Jakarta: KPAI, 2024.',
+      'Nainggolan, Togiaratua. "Konformitas Pada Pelaku Agresi Geng Motor Dalam Perspektif Psikologi Kelompok: Studi Kasus di Kota Cirebon." Sosio Konsepsia 10, no. 1 (2020): 1–15.',
+      'Nata, Abuddin. Ilmu Pendidikan Islam. Jakarta: Prenadamedia Group, 2016.',
+      'Polres Tasikmalaya Kota. Laporan Operasi Penindakan dan Penertiban Konvoi Geng Motor Remaja di Wilayah Hukum Polres Tasikmalaya Kota. Tasikmalaya: Seksi Humas, Juni 2024.',
+      'Pratiwi, Vega Lidya. "Dinamika Geng Motor di Tasikmalaya dalam Perspektif Sosiologi Hukum: Antara Konflik Sosial dan Kepatuhan Norma." Jurnal Penelitian Hukum Galunggung 2, no. 2 (2025): 1–12.',
+      'Priyadi, Heri, Puspa Rahayu Utami Rahman, dan Dinda Aisha. "Perilaku Agresif pada Remaja Anggota Geng Motor X di Karawang: Menguji Peranan Regulasi Emosi." Jurnal Psikologi dan Konseling West Science 2, no. 4 (2024): 335–364.',
+      'Rachmayanti, Januarni Dwi, dan Lusi Nuryanti. "Upaya Penanganan Perilaku Agresif pada Remaja Pelaku Klitih." Jurnal Consulenza 7, no. 2 (2024): 57–71.',
+      'Rusydi, Muhammad. "Ma\'rifatun Nafs sebagai Epistemologi Pendidikan Akhlak." AL-ADABIYAH: Jurnal Pendidikan Agama Islam 5, no. 2 (2024): 251–257.',
+      'Rusydi, Muhammad. "Pendidikan Karakter dalam Ma\'rifatun Nafs (Kajian Kitab Kimiya\' al-Sa\'adah Imam Ghazali)." Ta\'limDiniyah 5, no. 2 (2025): 183–199.',
+      'Sarwono, Sarlito Wirawan. Psikologi Remaja. Edisi Revisi. Jakarta: Rajawali Pers, 2012.',
+      'Sugiyono. Metode Penelitian Kuantitatif, Kualitatif, dan R&D. Cetakan ke-3. Bandung: Alfabeta, 2021.'
+    ];
+
+    /* -----------------------------------------------------------------------
+       5. RENDER FUNCTIONS FOR ARABIC WORDS, LITERATURE, KISI-KISI & BIBLIOGRAPHY
+       ----------------------------------------------------------------------- */
+    let activeArabicKey = null;
+    let activeArabicIdx = 0;
+
+    function renderArabicBlock(containerId, textKey) {
+      const container = document.getElementById(containerId);
+      const data = ARABIC_TEXTS[textKey];
+      if (!container || !data) return;
+
+      container.innerHTML = data.words.map((item, idx) =>
+        `<button type="button" class="arabic-word" data-key="${textKey}" data-idx="${idx}" onclick="openArabicModal('${textKey}', ${idx})">${item.w}</button>`
+      ).join(' ');
+    }
+
+    function openArabicModal(textKey, idx) {
+      activeArabicKey = textKey;
+      activeArabicIdx = idx;
+      const modal = document.getElementById('arabic-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => modal.classList.add('modal-open'));
+      updateArabicModalContent();
+    }
+
+    function updateArabicModalContent() {
+      const data = ARABIC_TEXTS[activeArabicKey];
+      if (!data) return;
+      const item = data.words[activeArabicIdx];
+
+      // Highlight active word in slide
+      document.querySelectorAll('.arabic-word.word-active').forEach(el => el.classList.remove('word-active'));
+      const currentEl = document.querySelector(`.arabic-word[data-key="${activeArabicKey}"][data-idx="${activeArabicIdx}"]`);
+      if (currentEl) currentEl.classList.add('word-active');
+
+      document.getElementById('modal-source-label').textContent = data.source;
+      document.getElementById('modal-arabic-word').textContent = item.w;
+      document.getElementById('modal-translit').textContent = item.tr;
+      document.getElementById('modal-pos').textContent = item.pos;
+      document.getElementById('modal-meaning').textContent = item.m;
+      document.getElementById('modal-explanation').textContent = item.exp;
+      document.getElementById('modal-word-index').textContent = `${activeArabicIdx + 1} / ${data.words.length}`;
+    }
+
+    function stepArabicWord(delta) {
+      if (!activeArabicKey) return;
+      const len = ARABIC_TEXTS[activeArabicKey].words.length;
+      activeArabicIdx = (activeArabicIdx + delta + len) % len;
+      updateArabicModalContent();
+    }
+
+    function closeArabicModal() {
+      const modal = document.getElementById('arabic-modal');
+      modal.classList.remove('modal-open');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+      document.querySelectorAll('.arabic-word.word-active').forEach(el => el.classList.remove('word-active'));
+    }
+
+    function filterLit(type) {
+      document.querySelectorAll('.lit-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === type;
+        btn.className = `lit-filter-btn px-3 py-1.5 rounded-lg transition-all ${isActive ? 'bg-brand-emerald text-white' : 'text-slate-600 hover:bg-white'}`;
+      });
+
+      const tbody = document.getElementById('lit-table-body');
+      const rows = LITERATURE_DATA.filter(item => type === 'all' || item.type === type);
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-brand-mint/40 transition-colors">
+          <td class="py-2.5 px-3.5 font-bold text-brand-emerald">${r.no}</td>
+          <td class="py-2.5 px-3.5 font-bold text-brand-dark whitespace-nowrap">${r.author}</td>
+          <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${r.type === 'kuantitatif' ? 'bg-brand-lime/25 text-brand-dark' : 'bg-slate-100 text-slate-600'}">${r.design}</span></td>
+          <td class="py-2.5 px-3.5 text-slate-600">${r.finding}</td>
+          <td class="py-2.5 px-3.5 font-semibold text-brand-dark">${r.contrib}</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchKisi(index) {
+      document.querySelectorAll('.kisi-tab').forEach(btn => {
+        const active = Number(btn.dataset.kisi) === index;
+        btn.className = `kisi-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${active ? 'bg-brand-emerald text-white shadow-sm' : 'bg-brand-surface text-slate-600 hover:bg-brand-mint'}`;
+      });
+      const data = KISI_DATA[index];
+      document.getElementById('kisi-content').innerHTML = data.items.map(it => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-brand-surface border border-slate-200/70">
+          <span class="text-slate-700 font-medium">${it.text}</span>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${it.sifat === 'Favorable' ? 'bg-amber-100 text-amber-800' : 'bg-brand-mint text-brand-emerald'}">${it.sifat}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderBibliography() {
+      document.getElementById('bib-list').innerHTML = BIBLIOGRAPHY.map((entry, i) => `
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-brand-surface border border-slate-200/70">
+          <span class="font-extrabold text-brand-emerald tabular-nums w-6 shrink-0">${String(i + 1).padStart(2, '0')}.</span>
+          <span>${entry}</span>
+        </div>
+      `).join('');
+    }
+
+    function openBibModal() {
+      const modal = document.getElementById('bib-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => modal.classList.add('modal-open'));
+    }
+
+    function closeBibModal() {
+      const modal = document.getElementById('bib-modal');
+      modal.classList.remove('modal-open');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+    }
+
+    /* -----------------------------------------------------------------------
+       6. SLIDE NAVIGATION, KEYBOARD, TOUCH SWIPE, OVERVIEW & TIMER
+       ----------------------------------------------------------------------- */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function goToSlide(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= slides.length || targetIdx === currentSlide) return;
+
+      const prevEl = slides[currentSlide];
+      const nextEl = slides[targetIdx];
+
+      prevEl.classList.remove('active');
+      prevEl.classList.add('prev-exit');
+      setTimeout(() => prevEl.classList.remove('prev-exit'), 700);
+
+      nextEl.scrollTop = 0;
+      nextEl.classList.add('active');
+      currentSlide = targetIdx;
+
+      updateHUD();
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function updateHUD() {
+      const num = String(currentSlide + 1).padStart(2, '0');
+      const total = String(slides.length).padStart(2, '0');
+      document.getElementById('slide-counter').textContent = `${num} / ${total}`;
+      document.getElementById('slide-title-pill').textContent = slides[currentSlide].dataset.title || '';
+      const pct = ((currentSlide + 1) / slides.length) * 100;
+      document.getElementById('top-progress').style.width = `${pct}%`;
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overview-modal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        const grid = document.getElementById('overview-grid');
+        grid.innerHTML = slides.map((s, idx) => `
+          <button onclick="goToSlide(${idx}); toggleOverview();" class="text-left p-4 rounded-2xl border-2 transition-all ${idx === currentSlide ? 'border-brand-emerald bg-brand-mint' : 'border-slate-200 hover:border-brand-lime bg-white'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${idx === currentSlide ? 'bg-brand-emerald text-white' : 'bg-brand-surface text-brand-emerald'}">Slide ${String(idx + 1).padStart(2, '0')}</span>
+              ${idx === currentSlide ? '<span class="text-[10px] font-bold text-brand-emerald">Aktif</span>' : ''}
+            </div>
+            <p class="text-sm font-extrabold text-brand-dark">${s.dataset.title}</p>
+          </button>
+        `).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => modal.classList.add('modal-open'));
+      } else {
+        modal.classList.remove('modal-open');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 220);
+      }
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (err) {
+        // Ignore if blocked by iframe policy
+      }
+    }
+
+    // Sempro Presentation Timer
+    let timerSeconds = 0;
+    let timerInterval = null;
+    function toggleTimer() {
+      const dot = document.getElementById('timer-dot');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-brand-lime animate-pulse';
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    // Keyboard Controls
+    document.addEventListener('keydown', (e) => {
+      const arabicOpen = !document.getElementById('arabic-modal').classList.contains('hidden');
+      const overviewOpen = !document.getElementById('overview-modal').classList.contains('hidden');
+      const bibOpen = !document.getElementById('bib-modal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (arabicOpen) closeArabicModal();
+        if (overviewOpen) toggleOverview();
+        if (bibOpen) closeBibModal();
+        return;
+      }
+
+      if (arabicOpen) {
+        if (e.key === 'ArrowRight') stepArabicWord(1);
+        if (e.key === 'ArrowLeft') stepArabicWord(-1);
+        return;
+      }
+
+      if (overviewOpen || bibOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Touch Swipe Support for Mobile / Tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize All Dynamic Components
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArabicBlock('hadith-1-container', 'hadith1');
+      renderArabicBlock('adagium-container', 'adagium');
+      renderArabicBlock('hadith-2-container', 'hadith2');
+      renderArabicBlock('hadith-3-container', 'hadith3');
+      filterLit('all');
+      switchKisi(0);
+      renderBibliography();
+      updateHUD();
+    });
+  </script>
+</body>
+</html>
